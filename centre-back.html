@@ -476,6 +476,69 @@
 
     /* Anchor scroll offset so the sticky nav doesn't cover the switcher */
     #cb-switch { scroll-margin-top: 70px; }
+    /* 16 Dec 2026: click-to-play video slots, the same as the Complete 8 page */
+    .skill-video {
+      position: relative; overflow: hidden;
+      background: #000; display: flex;
+      align-items: center; justify-content: center;
+      cursor: pointer; text-decoration: none;
+    }
+    .skill-video img {
+      width: 100%; height: 100%; object-fit: cover;
+      opacity: 0.85; transition: opacity 0.3s, transform 0.3s;
+    }
+    .skill-video:hover img { opacity: 1; transform: scale(1.03); }
+    .skill-video .play-btn {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px; height: 60px; border-radius: 50%;
+      background: rgba(0,48,135,0.85);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, transform 0.2s;
+      z-index: 2;
+    }
+    .skill-video:hover .play-btn { background: var(--blue); transform: translate(-50%, -50%) scale(1.08); }
+    .skill-video .play-btn i { color: #fff; font-size: 1rem; margin-left: 3px; }
+    .skill-video .vid-label {
+      position: absolute; bottom: 12px; left: 12px;
+      padding: 4px 10px; border-radius: 4px;
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.5px; background: rgba(0,48,135,0.8); color: #fff;
+      z-index: 2;
+    }
+    /* When the embed is active, the iframe takes over the slot */
+    .skill-video.playing img,
+    .skill-video.playing .play-btn,
+    .skill-video.playing .vid-label { display: none; }
+    .skill-video iframe {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; border: 0;
+    }
+    .skill-video .skill-fallback {
+      position: absolute; bottom: 10px; right: 10px;
+      padding: 4px 10px; border-radius: 6px;
+      background: rgba(0,0,0,0.6); color: #fff;
+      font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.5px;
+      text-decoration: none; z-index: 3;
+      display: none;
+    }
+    .skill-video.playing .skill-fallback { display: inline-block; }
+    .skill-video .skill-fallback:hover { background: var(--amber); color: var(--blue-deep); }
+    .case .skill-video {
+      position: relative; display: block;
+      width: 100%; max-width: 760px;
+      aspect-ratio: 16 / 9;
+      margin: 0 auto 22px;
+      border-radius: 10px; overflow: hidden;
+      background: #000; cursor: pointer; text-decoration: none;
+    }
+    .case .skill-video img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      opacity: 0.85; transition: opacity 0.3s, transform 0.3s;
+    }
+    .case .skill-video:hover img { opacity: 1; transform: scale(1.03); }
   </style>
 </head>
 <body>
@@ -741,13 +804,11 @@
             </div>
           </div>
           <p class="case-lead">The recruitment gap between CBs who play out from the back and CBs who just hoof it is now huge. Pro clubs want the <strong>ball-playing centre-back</strong>: two-footed, comfortable receiving under pressure from a pressing striker, able to progress the ball with a pass through the lines rather than around them.</p>
-          <div class="cb-video-slot">
-            <div>
-              <i class="fas fa-video"></i>
-              <span>Keeping-the-ball footage compiling</span>
-              <small>Under pressure and from the keeper — to be added</small>
-            </div>
-          </div>
+          <a href="https://www.youtube.com/watch?v=jPalcsWMDsM" target="_blank" rel="noopener" class="skill-video" data-vid="jPalcsWMDsM" id="vid-m5-03">
+            <img src="img/card-m5-03.jpg" alt="Keeping the Ball: Under Pressure &amp; From the Keeper">
+            <div class="play-btn"><i class="fas fa-play"></i></div>
+            <div class="vid-label"><i class="fas fa-play" style="font-size:8px;margin-right:4px;"></i> Watch Video</div>
+          </a>
           <div class="case-evidence">
             <div class="case-quote">
               <span class="qkind">Scout report</span>
@@ -952,6 +1013,35 @@ function activateTab(tabId) {
 document.querySelectorAll('.cb-tab').forEach(btn => {
   btn.addEventListener('click', () => activateTab(btn.dataset.tab));
 });
+
+
+// 16 Dec 2026: click-to-play inline embed for each section video (same as the Complete 8 page); stops when you switch section
+(function () {
+  function playSlot(slot) {
+    if (slot.classList.contains('playing')) return;
+    var vid = slot.dataset.vid; if (!vid) return;
+    var iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    iframe.title = slot.querySelector('img') ? slot.querySelector('img').alt : 'Video';
+    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen');
+    iframe.setAttribute('allowfullscreen', '');
+    slot.appendChild(iframe);
+    var fb = document.createElement('a'); fb.className = 'skill-fallback'; fb.href = 'https://www.youtube.com/watch?v=' + vid; fb.target = '_blank'; fb.rel = 'noopener'; fb.textContent = 'Open on YouTube \u2197';
+    slot.appendChild(fb); slot.classList.add('playing');
+  }
+  document.querySelectorAll('.skill-video[data-vid]').forEach(function (slot) {
+    slot.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+      if (e.target.closest('.skill-fallback') || e.target.tagName === 'IFRAME') return;
+      e.preventDefault(); playSlot(slot);
+    });
+  });
+  var orig = window.activateTab;
+  window.activateTab = function (id) {
+    document.querySelectorAll('.skill-video.playing').forEach(function (sl) { var f = sl.querySelector('iframe'), b = sl.querySelector('.skill-fallback'); if (f) f.remove(); if (b) b.remove(); sl.classList.remove('playing'); });
+    orig(id);
+  };
+})();
 
 // The Modern 5 hub. Desktop and tablet: hover a part of the 5 (or a row in the key) to light it up, click to jump to its section.
 // Phones: the first tap selects a part and fills the card under the 5; the button on the card jumps to the section.
