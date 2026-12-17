@@ -383,41 +383,41 @@
     .h5-key .kg-h { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
     .h5-key .kg-t { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; }
     .h5-key .kg-s { font-size: 10px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: rgba(255,255,255,0.55); }
-    .h5-key .kgd .kg-t { color: #5fd08a; } .h5-key .kgh .kg-t { color: #7fdc8e; } .h5-key .kgb .kg-t { color: #a3ec7f; }
+    .h5-key .kgd .kg-t { color: #5fd08a; } .h5-key .kgh .kg-t { background: linear-gradient(90deg,#5fd08a,#b9a6ff); -webkit-background-clip: text; background-clip: text; color: transparent; } .h5-key .kgb .kg-t { color: #b9a6ff; }
     .h5-key .ki { --c: 90,169,255; display: grid; grid-template-columns: 21px auto 1fr; column-gap: 7px; row-gap: 1px; align-items: baseline; width: 100%;
       margin: 0 0 4px; padding: 5px 7px 6px 9px; border-radius: 12px; border: 1px solid rgba(var(--c), 0.38);
       background: linear-gradient(90deg, rgba(var(--c), 0.26) 0%, rgba(var(--c), 0.07) 100%); text-decoration: none; color: #fff; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
-    .h5-key .kgd .ki { --c: 47,168,102; } .h5-key .kgh .ki { --c: 61,190,107; } .h5-key .kgb .ki { --c: 126,217,87; }
-    .h5-key .ki b { grid-row: span 2; font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 0.5px; color: #5fd08a; } .h5-key .kgh .ki b { color: #7fdc8e; } .h5-key .kgb .ki b { color: #a3ec7f; }
+    .h5-key .kgd .ki { --c: 47,168,102; } .h5-key .kgh .ki { --c: 110,150,200; } .h5-key .kgb .ki { --c: 155,123,255; }
+    .h5-key .ki b { grid-row: span 2; font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 0.5px; color: #5fd08a; } .h5-key .kgh .ki b { color: #a3b8e6; } .h5-key .kgb .ki b { color: #b9a6ff; }
     .h5-key .ki-t { grid-column: 2; white-space: nowrap; font-family: var(--font-display); font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; line-height: 1.2; color: #8fe0a8; }
     .h5-key .ki-s { grid-column: 3; font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.2px; text-transform: uppercase; line-height: 1.25; opacity: 0.85; color: #8fe0a8; }
-    .h5-key .kgb .ki-t, .h5-key .kgb .ki-s { color: #b6f09a; }
+    .h5-key .kgb .ki-t, .h5-key .kgb .ki-s { color: #cdbfff; }
     .h5-key .ki-d { grid-column: 2 / 4; font-size: 11px; color: rgba(255,255,255,0.66); line-height: 1.3; }
     .h5-key .ki:hover, .h5-key .ki.on, .h5-key .ki:focus-visible { border-color: rgba(var(--c), 0.9); background: linear-gradient(90deg, rgba(var(--c), 0.42) 0%, rgba(var(--c), 0.14) 100%); }
     /* the 5 itself: the five videos are cut from one continuous numeral */
     .m5-five { margin: 0 auto; width: max(360px, min(560px, calc((100vh - 110px) * 0.627), calc(100vw - 800px))); }
     #m5five { width: 100%; height: auto; display: block; }
     #m5five path { fill: none; stroke-linejoin: round; stroke-linecap: butt; }
-    /* 15 Dec 2026: three greens - deep for defending (01-02), deep into bright for the bridge (03 Keeping the Ball), bright for moving it forward (04-05) */
-    #m5five .m5rim { stroke-width: 136; opacity: 0; transition: opacity .3s; } #m5five .m5rimd { stroke: #2FA866; } #m5five .m5rimb { stroke: #7ED957; }
+    /* 17 Dec 2026: green for out of possession (01-02), purple for in possession (04-05), green into purple for the bridge (03 Keeping the Ball) */
+    #m5five .m5rim { stroke-width: 136; opacity: 0; transition: opacity .3s; } #m5five .m5rimd { stroke: #2FA866; } #m5five .m5rimb { stroke: #9B7BFF; }
     #m5five.sd .m5rimd, #m5five.sb .m5rimb, #m5five.sh .m5rimh { opacity: 1; }
     #m5five .m5bed { stroke: #0b2350; stroke-width: 124; }
     #m5five .m5seg { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
     #m5five .m5seg .m5p { stroke-width: 120; }
     #m5five .m5seg .m5sh { stroke-width: 121; stroke: rgba(6,20,50,.62); transition: stroke .2s; }
-    #m5five .m5seg.gd.on .m5sh { stroke: rgba(47,168,102,.34); } #m5five .m5seg.gh.on .m5sh { stroke: rgba(61,190,107,.32); } #m5five .m5seg.gb.on .m5sh { stroke: rgba(126,217,87,.30); }
+    #m5five .m5seg.gd.on .m5sh { stroke: rgba(47,168,102,.34); } #m5five .m5seg.gh.on .m5sh { stroke: rgba(110,150,200,.32); } #m5five .m5seg.gb.on .m5sh { stroke: rgba(155,123,255,.30); }
     #m5five .m5seg .m5ol { opacity: 0; transition: opacity .2s; } #m5five .m5seg.on .m5ol { opacity: 1; }
     #m5five .m5seg .m5ol rect { fill: #2FA866; } #m5five .m5seg .m5ol polygon { fill: none; stroke: #2FA866; stroke-width: 11; stroke-linejoin: miter; }
-    #m5five .m5seg.gh .m5ol rect { fill: url(#m5gh); } #m5five .m5seg.gh .m5ol polygon { stroke: url(#m5gh); } #m5five .m5seg.gb .m5ol rect { fill: #7ED957; } #m5five .m5seg.gb .m5ol polygon { stroke: #7ED957; }
+    #m5five .m5seg.gh .m5ol rect { fill: url(#m5gh); } #m5five .m5seg.gh .m5ol polygon { stroke: url(#m5gh); } #m5five .m5seg.gb .m5ol rect { fill: #9B7BFF; } #m5five .m5seg.gb .m5ol polygon { stroke: #9B7BFF; }
     #m5five .m5seg text { pointer-events: none; paint-order: stroke; stroke: rgba(4,14,36,.78); stroke-width: 4.5px; stroke-linejoin: round; font-family: var(--font-display); font-weight: 700; }
-    #m5five .m5sn { font-size: 23px; fill: #2FA866; letter-spacing: 1px; } #m5five .m5seg.gh .m5sn { fill: #3DBE6B; } #m5five .m5seg.gb .m5sn { fill: #7ED957; } #m5five .m5seg.on .m5sn { fill: #fff; }
+    #m5five .m5sn { font-size: 23px; fill: #2FA866; letter-spacing: 1px; } #m5five .m5seg.gh .m5sn { fill: url(#m5gh); } #m5five .m5seg.gb .m5sn { fill: #9B7BFF; } #m5five .m5seg.on .m5sn { fill: #fff; }
     #m5five .m5st { font-size: 23px; fill: #fff; text-transform: uppercase; letter-spacing: .4px; }
     #m5five .m5core { pointer-events: none; } #m5five .m5core circle { fill: #0b2350; stroke: rgba(255,255,255,.85); stroke-width: 3; }
     #m5five .m5core text { font-family: var(--font-display); font-weight: 700; }
     #m5five .m5c1 { font-size: 84px; fill: #FFB91D; } #m5five .m5c2 { font-size: 16px; letter-spacing: 3px; fill: #fff; } #m5five .m5c3 { font-size: 14px; letter-spacing: 4px; fill: #9db4d6; }
     /* phones only: the card under the 5 (tap a part of the 5 to fill it) */
-    .m5-card { display: none; background: #fff; color: var(--text); border-radius: 14px; padding: 14px 16px 16px; border-left: 6px solid #2FA866; box-shadow: 0 10px 28px rgba(0,10,30,.35); margin-top: 16px; } .m5-card.gh { border-image: linear-gradient(180deg,#2FA866,#7ED957) 1; } .m5-card.gb { border-left-color: #7ED957; }
-    .m5-cn { font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: #1f7a45; } .m5-card.gb .m5-cn { color: #3f8f26; }
+    .m5-card { display: none; background: #fff; color: var(--text); border-radius: 14px; padding: 14px 16px 16px; border-left: 6px solid #2FA866; box-shadow: 0 10px 28px rgba(0,10,30,.35); margin-top: 16px; } .m5-card.gh { border-image: linear-gradient(180deg,#2FA866,#9B7BFF) 1; } .m5-card.gb { border-left-color: #9B7BFF; }
+    .m5-cn { font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: #1f7a45; } .m5-card.gb .m5-cn { color: #6a4fd6; }
     .m5-card h3 { font-family: var(--font-display); font-weight: 700; font-size: 24px; text-transform: uppercase; line-height: 1.1; margin-top: 2px; color: var(--blue-deep); }
     .m5-cs { font-weight: 700; font-size: 13px; color: var(--text-sec); margin-top: 3px; }
     .m5-card p { font-size: 13.5px; line-height: 1.5; color: var(--text-sec); margin-top: 6px; }
@@ -579,7 +579,7 @@
       <div class="m5-five"><svg id="m5five" viewBox="130 20 580 925" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Modern 5"><defs><pattern id="m5ph0" patternUnits="userSpaceOnUse" x="172.4" y="-17.0" width="457.6" height="302.5"><image href="img/m5-04.jpg" width="457.6" height="302.5" preserveAspectRatio="none"/></pattern><clipPath id="m5rg0"><polygon points="129.2,-16.5 900.0,-20.0 900.0,172.0 318.7,173.0"/></clipPath><pattern id="m5ph1" patternUnits="userSpaceOnUse" x="19.2" y="50.0" width="512.9" height="431.6"><image href="img/m5-05.jpg" width="512.9" height="431.6" preserveAspectRatio="none"/></pattern><clipPath id="m5rg1"><polygon points="123.5,-10.8 308.8,174.5 312.0,172.0 313.6,296.8 175.2,495.3 60.0,495.3 60.0,-20.0"/></clipPath><pattern id="m5ph2" patternUnits="userSpaceOnUse" x="212.1" y="280.5" width="411.6" height="548.8"><image href="img/m5-01.jpg" width="411.6" height="548.8" preserveAspectRatio="none"/></pattern><clipPath id="m5rg2"><polygon points="181.8,499.9 341.9,270.2 341.9,200.0 900.0,200.0 826.4,278.4 367.7,599.6"/></clipPath><pattern id="m5ph3" patternUnits="userSpaceOnUse" x="354.4" y="422.7" width="475.4" height="418.0"><image href="img/m5-02.jpg" width="475.4" height="418.0" preserveAspectRatio="none"/></pattern><clipPath id="m5rg3"><polygon points="372.3,606.1 831.0,284.9 984.7,683.8 733.0,1029.3 373.1,600.3"/></clipPath><pattern id="m5ph4" patternUnits="userSpaceOnUse" x="149.8" y="642.6" width="421.2" height="790.2"><image href="img/m5-03.jpg" width="421.2" height="790.2" preserveAspectRatio="none"/></pattern><clipPath id="m5rg4"><polygon points="366.9,605.4 726.9,1034.4 343.0,1222.3 -161.4,922.2 366.9,605.4"/></clipPath>
 <mask id="m5mFull" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="1000"><path d="M630,110 L250,110 L250,395 A240,240 0 1 1 200.3,772.6" stroke="#fff" stroke-width="120"/></mask>
 <mask id="m5mRing" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="1000"><path d="M630,110 L250,110 L250,395 A240,240 0 1 1 200.3,772.6" stroke="#fff" stroke-width="120"/><path d="M630,110 L250,110 L250,395 A240,240 0 1 1 200.3,772.6" stroke="#000" stroke-width="109"/></mask>
-<linearGradient id="m5gh" gradientUnits="userSpaceOnUse" x1="250" y1="110" x2="610" y2="840"><stop offset="0" stop-color="#2FA866"/><stop offset="1" stop-color="#7ED957"/></linearGradient><filter id="m5gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<linearGradient id="m5gh" gradientUnits="userSpaceOnUse" x1="250" y1="110" x2="610" y2="840"><stop offset="0" stop-color="#2FA866"/><stop offset="1" stop-color="#9B7BFF"/></linearGradient><filter id="m5gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
 <path d="M630,110 L250,110 L250,395 A240,240 0 1 1 200.3,772.6" class="m5rim m5rimd" filter="url(#m5gl)"/><path d="M630,110 L250,110 L250,395 A240,240 0 1 1 200.3,772.6" class="m5rim m5rimb" filter="url(#m5gl)"/><path d="M630,110 L250,110 L250,395 A240,240 0 1 1 200.3,772.6" class="m5rim m5rimh" stroke="url(#m5gh)" filter="url(#m5gl)"/><path d="M630,110 L250,110 L250,395 A240,240 0 1 1 200.3,772.6" class="m5bed"/>
 <g class="m5seg gd" data-k="0" tabindex="0" role="button" aria-label="01 Defending the Space" clip-path="url(#m5rg0)">
 <path d="M630,110 L250,110 L250,395 A240,240 0 1 1 200.3,772.6" class="m5p" stroke="url(#m5ph0)"/><path d="M630,110 L250,110 L250,395 A240,240 0 1 1 200.3,772.6" class="m5sh"/>
@@ -610,10 +610,10 @@
       <div class="h5-rule"></div>
       <div class="h5-eyebrow">The Modern 5</div>
       <h2>What a Modern CB Needs</h2>
-      <p>Five areas of the game a modern centre-back has to deliver: two without the ball, one that turns defence into attack, and two with it. Choose any part of the 5 to see Joe&rsquo;s evidence for it.</p>
+      <p>Five areas of the game a modern centre-back has to deliver: two without the ball, one that bridges the two, and two with it. Choose any part of the 5 to see Joe&rsquo;s evidence for it.</p>
       <div class="kg kgd"><div class="kg-h"><span class="kg-t">Out of possession</span><span class="kg-s">How he defends &middot; 01&ndash;02</span></div><a class="ki" data-k="0" href="#cb-switch"><b>01</b><span class="ki-t">Defending the Space</span><span class="ki-s">Interceptions, In Behind, Holding Him Up &amp; In the Box</span><span class="ki-d">Reads the danger early: cuts out the pass, gets back in behind, holds his man up and defends his box.</span></a><a class="ki" data-k="1" href="#cb-switch"><b>02</b><span class="ki-t">Winning the Duel</span><span class="ki-s">On the Ground &amp; In the Air</span><span class="ki-d">When it is a contest, he wins it: clean tackles one-on-one and headers under pressure.</span></a></div>
-      <div class="kg kgh"><div class="kg-h"><span class="kg-t">From defence to attack</span><span class="kg-s">The bridge &middot; 03</span></div><a class="ki" data-k="2" href="#cb-switch"><b>03</b><span class="ki-t">Keeping the Ball</span><span class="ki-s">Under Pressure &amp; From the Keeper</span><span class="ki-d">Turns defence into attack: calm on the ball when he is pressed, and starts the move from the keeper.</span></a></div>
-      <div class="kg kgb"><div class="kg-h"><span class="kg-t">In possession</span><span class="kg-s">Moving it forward &middot; 04&ndash;05</span></div><a class="ki" data-k="3" href="#cb-switch"><b>04</b><span class="ki-t">Breaking Lines</span><span class="ki-s">Through the Lines &amp; On the Turn</span><span class="ki-d">Passes that take players out of the game, from settled build-up or the moment the ball breaks to him.</span></a><a class="ki" data-k="4" href="#cb-switch"><b>05</b><span class="ki-t">Driving Out</span><span class="ki-s">Past His Man &amp; Into Space</span><span class="ki-d">Carries the ball out of defence and into midfield: past the man pressing him, or into the space in front.</span></a></div>
+      <div class="kg kgh"><div class="kg-h"><span class="kg-t">The bridge</span><span class="kg-s">Out of possession into possession &middot; 03</span></div><a class="ki" data-k="2" href="#cb-switch"><b>03</b><span class="ki-t">Keeping the Ball</span><span class="ki-s">Calm, Composed, Secure</span><span class="ki-d">Calm and secure on the ball: keeps it when he is pressed, and restarts cleanly from the keeper.</span></a></div>
+      <div class="kg kgb"><div class="kg-h"><span class="kg-t">In possession</span><span class="kg-s">What he does with it &middot; 04&ndash;05</span></div><a class="ki" data-k="3" href="#cb-switch"><b>04</b><span class="ki-t">Breaking Lines</span><span class="ki-s">Through the Lines &amp; On the Turn</span><span class="ki-d">Passes that take players out of the game, from settled build-up or the moment the ball breaks to him.</span></a><a class="ki" data-k="4" href="#cb-switch"><b>05</b><span class="ki-t">Driving Out</span><span class="ki-s">Past His Man &amp; Into Space</span><span class="ki-d">Carries the ball out of defence and into midfield: past the man pressing him, or into the space in front.</span></a></div>
     </div>
   </div>
 </section>
@@ -800,12 +800,12 @@
             <span class="num">03</span>
             <div class="heads">
               <span class="role">What a modern CB needs to do</span>
-              <h3>Keeping the Ball: Under Pressure &amp; From the Keeper</h3>
+              <h3>Keeping the Ball: Calm, Composed, Secure</h3>
             </div>
           </div>
           <p class="case-lead">The recruitment gap between CBs who play out from the back and CBs who just hoof it is now huge. Pro clubs want the <strong>ball-playing centre-back</strong>: two-footed, comfortable receiving under pressure from a pressing striker, able to progress the ball with a pass through the lines rather than around them.</p>
-          <a href="https://www.youtube.com/watch?v=jPalcsWMDsM" target="_blank" rel="noopener" class="skill-video" data-vid="jPalcsWMDsM" id="vid-m5-03">
-            <img src="img/card-m5-03.jpg" alt="Keeping the Ball: Under Pressure &amp; From the Keeper">
+          <a href="https://www.youtube.com/watch?v=nAzhU1BtAwg" target="_blank" rel="noopener" class="skill-video" data-vid="nAzhU1BtAwg" id="vid-m5-03">
+            <img src="img/card-m5-03.jpg" alt="Keeping the Ball: Calm, Composed, Secure">
             <div class="play-btn"><i class="fas fa-play"></i></div>
             <div class="vid-label"><i class="fas fa-play" style="font-size:8px;margin-right:4px;"></i> Watch Video</div>
           </a>
@@ -1047,7 +1047,7 @@ document.querySelectorAll('.cb-tab').forEach(btn => {
 // Phones: the first tap selects a part and fills the card under the 5; the button on the card jumps to the section.
 (function () {
   var five = document.getElementById('m5five'); if (!five) return;
-  var D = [{"n": "01", "g": "d", "t": "Defending the Space", "s": "Interceptions, In Behind, Holding Him Up & In the Box", "d": "Reads the danger early: cuts out the pass, gets back in behind, holds his man up and defends his box."}, {"n": "02", "g": "d", "t": "Winning the Duel", "s": "On the Ground & In the Air", "d": "When it is a contest, he wins it: clean tackles one-on-one and headers under pressure."}, {"n": "03", "g": "h", "t": "Keeping the Ball", "s": "Under Pressure & From the Keeper", "d": "Turns defence into attack: calm on the ball when he is pressed, and starts the move from the keeper."}, {"n": "04", "g": "b", "t": "Breaking Lines", "s": "Through the Lines & On the Turn", "d": "Passes that take players out of the game, from settled build-up or the moment the ball breaks to him."}, {"n": "05", "g": "b", "t": "Driving Out", "s": "Past His Man & Into Space", "d": "Carries the ball out of defence and into midfield: past the man pressing him, or into the space in front."}];
+  var D = [{"n": "01", "g": "d", "t": "Defending the Space", "s": "Interceptions, In Behind, Holding Him Up & In the Box", "d": "Reads the danger early: cuts out the pass, gets back in behind, holds his man up and defends his box."}, {"n": "02", "g": "d", "t": "Winning the Duel", "s": "On the Ground & In the Air", "d": "When it is a contest, he wins it: clean tackles one-on-one and headers under pressure."}, {"n": "03", "g": "h", "t": "Keeping the Ball", "s": "Calm, Composed, Secure", "d": "Calm and secure on the ball: keeps it when he is pressed, and restarts cleanly from the keeper."}, {"n": "04", "g": "b", "t": "Breaking Lines", "s": "Through the Lines & On the Turn", "d": "Passes that take players out of the game, from settled build-up or the moment the ball breaks to him."}, {"n": "05", "g": "b", "t": "Driving Out", "s": "Past His Man & Into Space", "d": "Carries the ball out of defence and into midfield: past the man pressing him, or into the space in front."}];
   var segs = Array.prototype.slice.call(five.querySelectorAll('.m5seg'));
   var keys = Array.prototype.slice.call(document.querySelectorAll('.h5-key .ki'));
   var card = document.getElementById('m5card'), goBtn = document.getElementById('m5go');
@@ -1059,7 +1059,7 @@ document.querySelectorAll('.cb-tab').forEach(btn => {
     keys.forEach(function (e) { e.classList.toggle('on', +e.dataset.k === k); });
     five.setAttribute('class', 's' + s.g);
     card.className = 'm5-card g' + s.g;
-    document.getElementById('m5cn').textContent = s.n + ' · ' + (s.g === 'd' ? 'Out of possession' : s.g === 'h' ? 'From defence to attack' : 'In possession');
+    document.getElementById('m5cn').textContent = s.n + ' · ' + (s.g === 'd' ? 'Out of possession' : s.g === 'h' ? 'The bridge' : 'In possession');
     document.getElementById('m5ct').textContent = s.t;
     document.getElementById('m5cs').textContent = s.s;
     document.getElementById('m5cd').textContent = s.d;

@@ -39,7 +39,7 @@ body.g10 .grad { background:linear-gradient(90deg,#e07a8c,#e07a8c); -webkit-back
 /* 8 Dec 2026: The Modern 5 (centre-back) is green: #3DBE6B for the number, bars, rings, badge and small text */
 body.g5 { --c:#3DBE6B; --c2:#3DBE6B; }
 /* 15 Dec 2026: The Modern 5 in three greens - deep for defending (01-02), bright for moving it forward (04-05), deep into bright for the bridge (03 Playing Out) */
-body.g5d { --c:#2FA866; --c2:#2FA866; } body.g5b { --c:#7ED957; --c2:#7ED957; } body.g5h { --c:#2FA866; --c2:#7ED957; }
+body.g5d { --c:#2FA866; --c2:#2FA866; } body.g5b { --c:#9B7BFF; --c2:#9B7BFF; } /* 17 Dec 2026: in possession (03-05) is purple, out of possession (01-02) green */ body.g5h { --c:#2FA866; --c2:#9B7BFF; } /* 17 Dec 2026: the bridge (03) runs green into purple */
 </style></head>
 <body>
   <div class="eyebrow grad" id="eyebrow"></div>
@@ -65,7 +65,7 @@ for(let k=1;k<=of;k++){const x=document.createElement('i'); if(k===i) x.classNam
 // x6 / x8 = shift the star disc sideways so it sits centrally in the digit's bottom loop.
 document.fonts.ready.then(function(){const b=q.get('b'); if(!b) return; const box=document.getElementById('badges');
  const TY=+(q.get('ty')||0);
- for(const d of (b.match(/10|\d/g)||[])){ const C=q.get('bc')||(d==='6'?'#5aa9ff':d==='10'?'#A3233A':d==='5'?'#3DBE6B':'#FFB91D'), k=+(q.get("bk")||1.25), R=40*k, S=2*(R+14*k);
+ for(const d of (b.match(/10|\d/g)||[])){ let C=q.get('bc')||(d==='6'?'#5aa9ff':d==='10'?'#A3233A':d==='5'?'#3DBE6B':'#FFB91D'), k=+(q.get("bk")||1.25), R=40*k, S=2*(R+14*k); /* 17 Dec 2026: bc2 = a second colour, so a badge can run from one colour to another (the Modern 5 bridge, 03) */ let GR=''; if(q.get('bc2')){const gid='bg'+Math.random().toString(36).slice(2,8); GR=`<linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C}"/><stop offset="1" stop-color="${q.get('bc2')}"/></linearGradient>`; C=`url(#${gid})`;}
   const DY=(d==='6'?6.75:d==='5'?+(q.get('y5')||8):10)+TY, DX=+(q.get('x'+d)||(d==='6'?0.16:0)), DR=10.5, cx=S/2, cy=S/2, sx=cx+DX*k, sy=cy+DY*k;
   let X=sx, Y=sy, TX=cx, TYy=cy+(21+TY)*k, FS=60*k, DRk=DR*k, ten='';
   if(d==='10'){ /* 16 Nov 2026 (rev 3, option F): the 10 (End Product). A solid 0 (its usual pill-shaped hole filled in), drawn a quarter wider than the font's 0,
@@ -90,7 +90,7 @@ document.fonts.ready.then(function(){const b=q.get('b'); if(!b) return; const bo
   <circle cx="${X5.toFixed(2)}" cy="${Y5.toFixed(2)}" r="${r5.toFixed(2)}" fill="${C}" stroke="#fff" stroke-width="${1.3*k}"/><polygon points="${s5.join(' ')}" fill="#0b2350"/>`; }
   const SR=DRk/(DR*k);
   let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,t=(i%2?DR*0.62*k*0.45:DR*0.62*k)*SR;p.push((X+t*Math.cos(a)).toFixed(2)+','+(Y+t*Math.sin(a)).toFixed(2))}
-  box.insertAdjacentHTML('beforeend',`<svg width="${S}" height="${S}" viewBox="0 0 ${S} ${S}"><defs><filter id="g${d}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${6*k}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  box.insertAdjacentHTML('beforeend',`<svg width="${S}" height="${S}" viewBox="0 0 ${S} ${S}"><defs>${GR}<filter id="g${d}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${6*k}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
   <circle cx="${cx}" cy="${cy}" r="${R+3*k}" fill="rgba(8,22,46,.85)"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#0b2350" stroke="${C}" stroke-width="${4*k}" filter="url(#g${d})"/>
   ${ten||`<text x="${TX}" y="${TYy}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="${FS}" fill="${C}">${d}</text>
   <circle cx="${X}" cy="${Y}" r="${DRk}" fill="${C}" stroke="#fff" stroke-width="${1.3*k}"/><polygon points="${p.join(' ')}" fill="#0b2350"/>`}</svg>`);}});
