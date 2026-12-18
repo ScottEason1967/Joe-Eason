@@ -600,19 +600,24 @@
       .m5t-go i { width: 26px; height: 26px; border-radius: 50%; background: #003087; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; }
     }
   
-    /* 18 Dec 2026: phone - the highlights tile above the 5; the tiles under the 5 only appear once a part is tapped */
-    .m5-hl { display: none; }
+    /* 18 Dec 2026: phone - two tiles under the title (as the homepage): the highlights film and the 3x numbers; the tiles under the 5 only appear once a part is tapped */
+    .m5-films { display: none; }
     @media (max-width: 560px) {
-      .m5-hl { display: grid; grid-template-columns: 116px 1fr; order: 3; align-self: stretch; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 28px rgba(0,10,30,.35); }
-      .m5hl-img { position: relative; background: #000; }
-      .m5hl-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; aspect-ratio: 16 / 9; }
-      .m5hl-txt { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 12px 8px 15px; }
-      .m5hl-txt::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: linear-gradient(180deg, #2FA866, #9B7BFF); }  /* 18 Dec: the Modern 5 green into purple */
-      .m5hl-txt .m5t-k { background: linear-gradient(90deg, #1f7a45, #6a4fd6); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
-      .m5hl-img .m5t-soon { font-size: 9px; letter-spacing: 1.2px; padding: 5px 0; }
-      .m5hl-t { font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.05; text-transform: uppercase; color: #0b2350; }
-      .m5hl-s { font-size: 11.5px; line-height: 1.25; color: #4C6272; font-weight: 600; }
-      .h5-centre .m5-five { order: 4; width: min(100%, 350px, calc((100vh - 250px) * 0.625)); width: min(100%, 350px, calc((100svh - 250px) * 0.625)); }  /* 18 Dec: room for the highlights tile, so the whole 5 is on screen on arrival */
+      .m5-films { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; order: 3; align-self: stretch; }
+      .m5-film { position: relative; display: block; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+      .m5f-hl { background: #000; box-shadow: 0 0 0 2px #2FA866, 0 8px 22px rgba(0,10,30,.35); }
+      .m5f-hl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+      .m5f-hl::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4,20,52,.9) 0%, rgba(4,20,52,.55) 55%, rgba(4,20,52,.1) 100%); }
+      .m5f-tx { position: absolute; z-index: 2; left: 10px; top: 9px; display: flex; flex-direction: column; gap: 2px; }
+      .m5f-k { font: 700 9px/1.2 var(--font-display); letter-spacing: 1.5px; text-transform: uppercase; color: #9fe0bb; }
+      .m5f-t { font: 700 17px/1 var(--font-display); text-transform: uppercase; color: #fff; }
+      .m5f-hl .m5t-soon { z-index: 2; font-size: 9px; letter-spacing: 1.2px; padding: 5px 0; }
+      .m5f-num { background: linear-gradient(135deg, #0e2a5e, #0b2350); box-shadow: 0 0 0 2px #9B7BFF, 0 8px 22px rgba(0,10,30,.35); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1px; }
+      .m5f-num .m5f-k { color: #9db4d6; }
+      .m5f-big { font: 700 36px/0.95 var(--font-display); color: #FFB91D; }
+      .m5f-s { font: 700 10px/1.2 var(--font-display); letter-spacing: 1.2px; text-transform: uppercase; color: #fff; }
+      .m5f-go { font: 700 9px/1.2 var(--font-display); letter-spacing: 1.4px; text-transform: uppercase; color: #FFB91D; margin-top: 2px; }
+      .h5-centre .m5-five { order: 4; width: min(100%, 350px, calc((100vh - 275px) * 0.625)); width: min(100%, 350px, calc((100svh - 275px) * 0.625)); }  /* the whole 5 on screen under the tiles */
       .m5-tiles { order: 5; } .m5-tiles:not(.shown) { display: none; }
       .h5-sub { order: 6; } .h5-extra { order: 7; } .h5-photo { order: 8; }
     }
@@ -647,8 +652,11 @@
       <div class="h5-rule"></div>
       <div class="h5-eyebrow">Also profiled at Centre-Back</div>
       <h1>The Modern Centre-Back</h1>
-      <!-- 18 Dec 2026: phone only - the centre-back highlights film tile above the 5 (coming soon until the film is made) -->
-      <div class="m5-hl" id="m5hl"><span class="m5hl-img"><img src="img/photo-cb-intro.jpg" alt=""><span class="m5t-soon">Coming soon</span></span><span class="m5hl-txt"><span class="m5t-k">Highlights film</span><span class="m5hl-t">Joe at centre-back</span><span class="m5hl-s">The best of the Modern 5 in one film</span></span></div>
+      <!-- 18 Dec 2026: phone only - two tiles under the title, as on the homepage: the centre-back highlights film (coming soon) and the 3x numbers -->
+      <div class="m5-films">
+        <div class="m5-film m5f-hl" aria-label="Centre-back highlights film: coming soon"><img src="img/photo-cb-intro.jpg" alt=""><span class="m5f-tx"><span class="m5f-k">Highlights film</span><span class="m5f-t">Joe at<br>centre-back</span></span><span class="m5t-soon">Coming soon</span></div>
+        <a class="m5-film m5f-num" id="m5fnum" href="#m5pop" aria-label="3 times fewer goals conceded with Joe on the pitch. See the numbers"><span class="m5f-k">With Joe</span><span class="m5f-big">3&times;</span><span class="m5f-s">fewer goals conceded</span><span class="m5f-go">See the numbers &rsaquo;</span></a>
+      </div>
       <div class="h5-photo"><img src="img/photo-cb-intro.jpg" alt="Joe Eason in Ashington AFC colours during a senior match"></div>
       <p class="h5-sub">Central midfield is Joe's primary position — the analysis on <a href="central-midfielder.html" style="color:var(--amber); text-decoration: underline;">The Complete 8</a> is built around it. He is also profiled at centre-back, with 17 senior games across five clubs and current EFL interest in the role.</p>
       <p class="h5-extra">The modern centre-back is not the same job it was ten years ago. Height and heart are the starting point, not the finish. Recruiters now look for <strong>five things at the same time</strong>: defending the space, winning the duel, keeping the ball and playing out from the back, breaking lines with a pass, and driving out with the ball.</p>
@@ -1196,6 +1204,7 @@ document.querySelectorAll('.cb-tab').forEach(btn => {
   function popOpen() { pop.classList.add('open'); pop.setAttribute('aria-hidden', 'false'); document.getElementById('m5popClose').focus(); }
   function popClose() { pop.classList.remove('open'); pop.setAttribute('aria-hidden', 'true'); }
   core.addEventListener('click', popOpen);
+  document.getElementById('m5fnum').addEventListener('click', function (ev) { ev.preventDefault(); popOpen(); });  /* 18 Dec 2026: the 3x tile at the top on phones */
   core.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); popOpen(); } });
   document.getElementById('m5popClose').addEventListener('click', popClose);
   pop.addEventListener('click', function (ev) { if (ev.target === pop) popClose(); });

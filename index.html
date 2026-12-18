@@ -1114,6 +1114,20 @@
       .h8-badges { order: 9; margin-top: 2px; }
       .h8-centre .hub-mobile { order: 10; }
     }
+  
+    /* 18 Dec 2026: phone - the highlights film and South Shields as two tiles under the name, then the 8 */
+    .h8-films { display: none; }
+    @media (max-width: 560px) {
+      .h8 .hero-btns { display: none; }
+      .h8-films { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; order: 3; align-self: stretch; }
+      .h8-film { position: relative; display: block; border-radius: 12px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; box-shadow: 0 8px 22px rgba(0,10,30,.35); -webkit-tap-highlight-color: transparent; }
+      .h8-film.hl { box-shadow: 0 0 0 2px #FFB91D, 0 8px 22px rgba(0,10,30,.35); }
+      .h8-film img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .h8f-pl { position: absolute; right: 8px; bottom: 8px; width: 34px; height: 34px; border-radius: 50%; background: rgba(0,48,135,.95); border: 2px solid #fff; display: flex; align-items: center; justify-content: center; color: #fff; }
+      .h8f-pl i { font-size: 12px; margin-left: 2px; }
+      .h8-centre .hub8-stage { order: 4; width: min(100%, calc((100vh - 285px) * 0.7314)); width: min(100%, calc((100svh - 285px) * 0.7314)); margin: 0 auto; }  /* the whole 8 on screen under the films */
+      .h8-centre .m8card { order: 5; } .h8-facts { order: 6; } .h8 .hero-sub { order: 7; } .h8 .hero-extra { order: 8; } .h8-badges { order: 9; } .h8-centre .hub-mobile { order: 10; }
+    }
   </style>
 </head>
 <body>
@@ -1155,6 +1169,11 @@
             </span>
           </span>
         </div>
+      <!-- 18 Dec 2026: phone only - the two films as tiles under the name (the buttons further down are hidden on phones) -->
+      <div class="h8-films">
+        <a class="h8-film hl" href="https://www.youtube.com/watch?v=ppkaqIYT1OA" target="_blank" rel="noopener" data-vid="ppkaqIYT1OA" data-title="Joe Eason &mdash; highlights film" data-more="central-midfielder.html" aria-label="Watch the highlights film"><img src="img/thumb-highlights-film.jpg" alt=""><span class="h8f-pl"><i class="fas fa-play"></i></span></a>
+        <a class="h8-film" href="https://www.youtube.com/watch?v=Q0iXkchpsGQ" target="_blank" rel="noopener" data-vid="Q0iXkchpsGQ" data-title="Joe Eason &mdash; 20 minutes v South Shields (Step 2)" aria-label="Watch 20 minutes v South Shields (Step 2)"><img src="img/thumb-south-shields.jpg" alt=""><span class="h8f-pl"><i class="fas fa-play"></i></span></a>
+      </div>
       <div class="hero-photo h8-loop"><iframe class="hero-reel"
                   src="https://www.youtube-nocookie.com/embed/dzkiCMYU0IU?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=dzkiCMYU0IU&amp;controls=0&amp;modestbranding=1&amp;playsinline=1&amp;rel=0&amp;iv_load_policy=3&amp;disablekb=1&amp;fs=0"
                   title="Joe Eason &mdash; introductory loop"
