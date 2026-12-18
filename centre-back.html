@@ -603,13 +603,16 @@
     /* 18 Dec 2026: phone - the highlights tile above the 5; the tiles under the 5 only appear once a part is tapped */
     .m5-hl { display: none; }
     @media (max-width: 560px) {
-      .m5-hl { display: grid; grid-template-columns: 1fr 1fr; order: 3; align-self: stretch; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 28px rgba(0,10,30,.35); }
+      .m5-hl { display: grid; grid-template-columns: 116px 1fr; order: 3; align-self: stretch; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 28px rgba(0,10,30,.35); }
       .m5hl-img { position: relative; background: #000; }
       .m5hl-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; aspect-ratio: 16 / 9; }
-      .m5hl-txt { display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 10px 12px 10px 14px; border-left: 5px solid #FFB91D; }
-      .m5hl-t { font-family: var(--font-display); font-weight: 700; font-size: 19px; line-height: 1.05; text-transform: uppercase; color: #0b2350; }
-      .m5hl-s { font-size: 12px; line-height: 1.3; color: #4C6272; font-weight: 600; }
-      .h5-centre .m5-five { order: 4; }
+      .m5hl-txt { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 12px 8px 15px; }
+      .m5hl-txt::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: linear-gradient(180deg, #2FA866, #9B7BFF); }  /* 18 Dec: the Modern 5 green into purple */
+      .m5hl-txt .m5t-k { background: linear-gradient(90deg, #1f7a45, #6a4fd6); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
+      .m5hl-img .m5t-soon { font-size: 9px; letter-spacing: 1.2px; padding: 5px 0; }
+      .m5hl-t { font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.05; text-transform: uppercase; color: #0b2350; }
+      .m5hl-s { font-size: 11.5px; line-height: 1.25; color: #4C6272; font-weight: 600; }
+      .h5-centre .m5-five { order: 4; width: min(100%, 350px, calc((100vh - 250px) * 0.625)); width: min(100%, 350px, calc((100svh - 250px) * 0.625)); }  /* 18 Dec: room for the highlights tile, so the whole 5 is on screen on arrival */
       .m5-tiles { order: 5; } .m5-tiles:not(.shown) { display: none; }
       .h5-sub { order: 6; } .h5-extra { order: 7; } .h5-photo { order: 8; }
     }
