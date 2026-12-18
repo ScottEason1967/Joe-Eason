@@ -1096,6 +1096,17 @@
       .h8 .h1-row .joe-chip, .h8 .h1-row .joe-chip > img { width: 46px; height: 46px; }
       .h8-centre .hub8-stage { order: 3; }
       .h8-centre .m8card { order: 4; margin: 0; }
+      /* 18 Dec 2026: a slimmer card (title on the left, round Play on the right) so the whole 8 and the card fit on screen together */
+      .m8card { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center; padding: 10px 12px 11px 14px; }
+      .m8card .m8n, .m8card h3, .m8card .m8s { grid-column: 1; }
+      .m8card .m8n { font-size: 11px; letter-spacing: 2px; }
+      .m8card h3 { font-size: 21px; }
+      .m8card .m8s { font-size: 12.5px; margin-top: 1px; }
+      .m8card .m8d { display: none; }
+      .m8card .m8btn { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+      .m8card #m8play { width: 50px; height: 50px; padding: 0; border-radius: 50%; justify-content: center; font-size: 0; gap: 0; }
+      .m8card #m8play i { font-size: 17px; margin-left: 3px; }
+      .m8card #m8go { font-size: 12.5px; padding: 9px 12px; white-space: nowrap; }
       .h8 .hero-btns { order: 5; }
       .h8-facts { order: 6; margin: 4px 0 0; }
       .h8 .hero-sub { order: 7; margin-top: 6px; }
@@ -1809,7 +1820,11 @@ document.querySelector('.hero-8')?.addEventListener('click', e => { e.preventDef
     apply();
     /* 18 Nov 2026: if the card (with Play) is below the bottom of the screen, scroll just far enough to bring it into view */
     var r = card.getBoundingClientRect(), gap = 16;
-    if (r.bottom > window.innerHeight - gap) window.scrollBy({ top: r.bottom - window.innerHeight + gap, behavior: 'smooth' });
+    /* 18 Dec 2026: but never so far that the top of the 8 goes under the navbar */
+    var nav = document.querySelector('.nav'), navH = nav ? nav.getBoundingClientRect().height : 0;
+    var maxUp = st.getBoundingClientRect().top - navH - 8;
+    var by = Math.min(r.bottom - window.innerHeight + gap, maxUp);
+    if (r.bottom > window.innerHeight - gap && by > 0) window.scrollBy({ top: by, behavior: 'smooth' });
   }, true);
   ['mouseleave', 'focusout', 'mouseenter', 'focusin'].forEach(function (ev) { st.addEventListener(ev, function () { setTimeout(apply, 0); }, true); });
   /* move each petal's number out towards the rim so the centre circle never covers it */
