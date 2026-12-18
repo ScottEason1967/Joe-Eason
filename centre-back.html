@@ -478,7 +478,17 @@
       .h5-key { display: none; }
       .h5-grid { padding: 26px 18px 30px; row-gap: 24px; }
       .m5-five { width: min(100%, 350px); }
+      .m5-five { width: min(100%, 350px, calc((100vh - 190px) * 0.625)); width: min(100%, 350px, calc((100svh - 190px) * 0.625)); }  /* 18 Dec 2026: on shorter phones the 5 shrinks a little so it and the card fit on screen together */
       .m5-card { display: block; }
+      /* 18 Dec 2026: a slimmer card (title on the left, round button on the right), as on the homepage 8, so the whole 5 and the card fit on screen together */
+      .m5-card { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center; padding: 10px 12px 11px 14px; }
+      .m5-card .m5-cn, .m5-card h3, .m5-card .m5-cs { grid-column: 1; }
+      .m5-card .m5-cn { font-size: 11px; letter-spacing: 2px; }
+      .m5-card h3 { font-size: 21px; }
+      .m5-card .m5-cs { font-size: 12.5px; margin-top: 1px; }
+      .m5-card p { display: none; }
+      .m5-card .m5-btn { grid-column: 2; grid-row: 1 / span 3; margin: 0; width: 50px; height: 50px; padding: 0; border-radius: 50%; justify-content: center; font-size: 0; gap: 0; }
+      .m5-card .m5-btn i { font-size: 17px; }
     }
 
     /* Anchor scroll offset so the sticky nav doesn't cover the switcher */
@@ -546,6 +556,28 @@
       opacity: 0.85; transition: opacity 0.3s, transform 0.3s;
     }
     .case .skill-video:hover img { opacity: 1; transform: scale(1.03); }
+  
+    /* 18 Dec 2026: each section heading in its Modern 5 colour (as the Complete 8 page does), with the number centred on the title */
+    .cb-panel .case-banner { align-items: center; }
+    .cb-panel .case-banner .num { opacity: 1; }
+    .cb-panel.g5d .case-banner .num { color: #2FA866; } .cb-panel.g5d .case-banner .role { color: #1f7a45; }
+    .cb-panel.g5b .case-banner .num { color: #9B7BFF; } .cb-panel.g5b .case-banner .role { color: #6a4fd6; }
+    .cb-panel.g5h .case-banner .num { background: linear-gradient(90deg, #2FA866, #9B7BFF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .cb-panel.g5h .case-banner .role { background: linear-gradient(90deg, #1f7a45, #6a4fd6); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
+
+    /* 18 Dec 2026: phone - the title line, then the 5 and its card, then the intro and photo (as the homepage 8). Desktop and tablet unchanged. */
+    @media (max-width: 560px) {
+      .h5-grid { display: flex; flex-direction: column; gap: 14px; padding: 18px 18px 30px; }
+      .h5-id, .h5-centre { display: contents; }
+      .h5-rule { display: none; }
+      .h5-eyebrow { order: 1; margin: 0; text-align: center; }
+      .h5 h1 { order: 2; margin: -6px 0 0; font-size: 32px; text-align: center; }
+      .h5-centre .m5-five { order: 3; }
+      .h5-centre .m5-card { order: 4; margin: 0; align-self: stretch; }
+      .h5-sub { order: 5; margin-top: 6px; }
+      .h5-extra { order: 6; margin-top: -4px; }
+      .h5-photo { order: 7; margin: 4px 0 0; }
+    }
   </style>
 </head>
 <body>
@@ -610,7 +642,7 @@
         <h3 id="m5ct">Defending the Space</h3>
         <div class="m5-cs" id="m5cs">Interceptions, In Behind, Delaying &amp; In the Box</div>
         <p id="m5cd">Reads the danger early: cuts out the pass, gets back in behind, delays his man and defends his box.</p>
-        <a class="m5-btn" id="m5go" href="#cb-switch">See Joe&rsquo;s evidence <i class="fas fa-arrow-down"></i></a>
+        <a class="m5-btn" id="m5go" href="#cb-switch" aria-label="See Joe&rsquo;s evidence">See Joe&rsquo;s evidence <i class="fas fa-arrow-down"></i></a>
       </div>
     </div>
     <div class="h5-key fi">
@@ -665,7 +697,7 @@
     <div class="cb-panels">
 
       <!-- PANEL 1 — DEFENDING THE SPACE -->
-      <div class="cb-panel active" data-panel="1" role="tabpanel">
+      <div class="cb-panel g5d active" data-panel="1" role="tabpanel">
         <div class="case">
           <div class="case-banner">
             <span class="num">01</span>
@@ -741,7 +773,7 @@
       </div>
 
       <!-- PANEL 2 — WINNING THE DUEL -->
-      <div class="cb-panel" data-panel="2" role="tabpanel">
+      <div class="cb-panel g5d" data-panel="2" role="tabpanel">
         <div class="case">
           <div class="case-banner">
             <span class="num">02</span>
@@ -801,7 +833,7 @@
       </div>
 
       <!-- PANEL 3 — KEEPING THE BALL -->
-      <div class="cb-panel" data-panel="3" role="tabpanel">
+      <div class="cb-panel g5h" data-panel="3" role="tabpanel">
         <div class="case">
           <div class="case-banner">
             <span class="num">03</span>
@@ -849,7 +881,7 @@
       </div>
 
       <!-- PANEL 4 — BREAKING LINES -->
-      <div class="cb-panel" data-panel="4" role="tabpanel">
+      <div class="cb-panel g5b" data-panel="4" role="tabpanel">
         <div class="case">
           <div class="case-banner">
             <span class="num">04</span>
@@ -894,7 +926,7 @@
       </div>
 
       <!-- PANEL 5 — DRIVING OUT -->
-      <div class="cb-panel" data-panel="5" role="tabpanel">
+      <div class="cb-panel g5b" data-panel="5" role="tabpanel">
         <div class="case">
           <div class="case-banner">
             <span class="num">05</span>
@@ -1082,7 +1114,10 @@ document.querySelectorAll('.cb-tab').forEach(btn => {
     e.addEventListener('click', function () { sel(k); if (!phone.matches) { go(k); return; }
       /* 8 Dec 2026: as on the homepage 8, if the card is below the bottom of the screen, scroll just far enough to bring it into view */
       var r = card.getBoundingClientRect(), gap = 16;
-      if (r.bottom > window.innerHeight - gap) window.scrollBy({ top: r.bottom - window.innerHeight + gap, behavior: 'smooth' }); });
+      /* 18 Dec 2026: but never so far that the top of the 5 goes under the navbar */
+      var nav = document.querySelector('.nav'), navH = nav ? nav.getBoundingClientRect().height : 0;
+      var by = Math.min(r.bottom - window.innerHeight + gap, five.getBoundingClientRect().top - navH - 8);
+      if (r.bottom > window.innerHeight - gap && by > 0) window.scrollBy({ top: by, behavior: 'smooth' }); });
     e.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); sel(k); go(k); } });
   });
   keys.forEach(function (e) {
