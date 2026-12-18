@@ -621,6 +621,15 @@
       .m5-tiles { order: 5; } .m5-tiles:not(.shown) { display: none; }
       .h5-sub { order: 6; } .h5-extra { order: 7; } .h5-photo { order: 8; }
     }
+  
+    /* 18 Dec 2026: 03's three word tiles - always three across, in the bridge's green-to-purple, each with an icon */
+    .kb-stats { grid-template-columns: repeat(3, 1fr); }
+    .kb-stats .case-stat { position: relative; display: flex; flex-direction: column; align-items: center; padding: 14px 8px 12px; background: linear-gradient(160deg, rgba(47,168,102,0.08), rgba(155,123,255,0.10)); border: 1px solid rgba(110,120,200,0.22); border-top: 0; overflow: hidden; }
+    .kb-stats .case-stat::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #2FA866, #9B7BFF); }
+    .kb-stats .case-stat > i { font-size: 1.15rem; margin: 2px 0 7px; background: linear-gradient(135deg, #2FA866, #9B7BFF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .kb-stats .case-stat .v { font-size: 1.45rem; background: linear-gradient(90deg, #1f7a45, #6a4fd6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .kb-stats .case-stat .l { line-height: 1.3; }
+    @media (max-width: 560px) { .kb-stats { gap: 6px; } .kb-stats .case-stat { padding: 12px 4px 10px; } .kb-stats .case-stat .v { font-size: 1.15rem; } .kb-stats .case-stat .l { font-size: 8.5px; letter-spacing: 0.3px; } }
   </style>
 </head>
 <body>
@@ -919,10 +928,10 @@
               </div>
             </div>
           </div>
-          <div class="case-stats">
-            <div class="case-stat"><div class="v">Both</div><div class="l">Two-footed</div></div>
-            <div class="case-stat"><div class="v">Long</div><div class="l">Passing Range</div><span class="b">Verified</span></div>
-            <div class="case-stat"><div class="v">Composed</div><div class="l">Receiving Under Pressure</div></div>
+          <div class="case-stats kb-stats">
+            <div class="case-stat"><i class="fas fa-shoe-prints"></i><div class="v">Both</div><div class="l">Two-footed</div></div>
+            <div class="case-stat"><i class="fas fa-location-arrow"></i><div class="v">Long</div><div class="l">Passing Range</div><span class="b">Verified</span></div>
+            <div class="case-stat"><i class="fas fa-shield-halved"></i><div class="v">Composed</div><div class="l">Receiving Under Pressure</div></div>
           </div>
           
           <div class="case-analysis">
