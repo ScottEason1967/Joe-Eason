@@ -714,6 +714,22 @@
       .c8-tab-end { flex-direction: column; }
       .c8-tab-end .ep-card { width: 100%; }
     }
+  
+    /* 18 Dec 2026: quote cards and plain number tiles take their group colour (the 6 blue, the blend, the 8 amber, the 10 maroon) */
+    .c8-panel.g6 { --qc: #5aa9ff; --qs: #5aa9ff; --qd: #2f7fd6; }
+    .c8-panel.gh { --qc: linear-gradient(180deg, #5aa9ff, #FFB91D); --qs: #c9a15a; --qd: #2f7fd6; }
+    .c8-panel.g8, .c8-panel.g8th { --qc: #FFB91D; --qs: #FFB91D; --qd: #a9741a; }
+    .c8-panel.g10 { --qc: #A3233A; --qs: #A3233A; --qd: #A3233A; }
+    .c8-panel .case-stat:not([class*="sc-"]) { position: relative; border-top: 0; overflow: hidden; background: color-mix(in srgb, var(--qs, #5aa9ff) 9%, #fff); border-color: color-mix(in srgb, var(--qs, #5aa9ff) 28%, #fff); }
+    .c8-panel .case-stat:not([class*="sc-"])::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--qc); }
+    .c8-panel .case-stat:not([class*="sc-"]) .v { color: var(--qd); }
+    @media (max-width: 560px) {
+      .case-stats:has(> .case-stat:nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .case-stats:has(> .case-stat:nth-child(3):last-child) .case-stat { padding: 12px 4px 10px; }
+      .case-stats:has(> .case-stat:nth-child(3):last-child) .case-stat .v { font-size: 1.1rem; }
+      .case-stats:has(> .case-stat:nth-child(3):last-child) .case-stat .l { font-size: 8.5px; letter-spacing: 0.3px; line-height: 1.3; }
+      .case-stats:has(> .case-stat:nth-child(3):last-child) .case-stat .b { font-size: 7.5px; padding: 2px 4px; }
+    }
   </style>
 </head>
 <body>
@@ -907,7 +923,7 @@
               <p class="q">"From a technical aspect I can't speak highly enough of Joe and would say this is his outstanding attribute. Superb with both right and left foot in terms of close ball control, first touch and short passing."</p>
               <div class="cq-foot">
                 <div class="cq-who"><p class="a">Mark Hodgson</p><p class="src">Head Coach, Brazilian Soccer Schools (11 years)</p></div>
-                <span class="cq-crest"><img src="img/logo-bss.png" alt="Brazilian Soccer Schools"></span>
+                <span class="cq-crest"><img src="img/logo-bss-ball.png" alt="Brazilian Soccer Schools"></span>
               </div>
             </div>
             <div class="case-quote">
@@ -964,7 +980,7 @@
               <p class="q">"He is very rarely flustered when under pressure and is able to turn away from defenders, protecting the ball, with great ease, as well as being able to drive forwards into space with the ability to beat defenders in 1 vs 1 situations."</p>
               <div class="cq-foot">
                 <div class="cq-who"><p class="a">Mark Hodgson</p><p class="src">Head Coach, Brazilian Soccer Schools</p></div>
-                <span class="cq-crest"><img src="img/logo-bss.png" alt="Brazilian Soccer Schools"></span>
+                <span class="cq-crest"><img src="img/logo-bss-ball.png" alt="Brazilian Soccer Schools"></span>
               </div>
             </div>
             <div class="case-quote">
@@ -1012,7 +1028,7 @@
               <p class="q">"His passing is very accurate, having the ability to play short passes in tight areas, as well as often switching the play to help form another attack on the opposite side of the pitch. This could be done using either foot."</p>
               <div class="cq-foot">
                 <div class="cq-who"><p class="a">Mark Hodgson</p><p class="src">Head Coach, Brazilian Soccer Schools (11 years)</p></div>
-                <span class="cq-crest"><img src="img/logo-bss.png" alt="Brazilian Soccer Schools"></span>
+                <span class="cq-crest"><img src="img/logo-bss-ball.png" alt="Brazilian Soccer Schools"></span>
               </div>
             </div>
             <div class="case-quote">
@@ -1060,7 +1076,7 @@
               <p class="q">"The level of ball control Joe has developed over his 11 years with us at Brazilian Soccer Schools has given him superb awareness and vision, as he has the ability to play with head up and scan the pitch both with and without the ball."</p>
               <div class="cq-foot">
                 <div class="cq-who"><p class="a">Mark Hodgson</p><p class="src">Head Coach, Brazilian Soccer Schools (11 years)</p></div>
-                <span class="cq-crest"><img src="img/logo-bss.png" alt="Brazilian Soccer Schools"></span>
+                <span class="cq-crest"><img src="img/logo-bss-ball.png" alt="Brazilian Soccer Schools"></span>
               </div>
             </div>
             <div class="case-quote">
@@ -1137,7 +1153,7 @@
               <p class="q">"He has now developed into an extremely strong and physical athlete. This allows him to not only cover huge distances during games, but also dominate physically due to his height and strength."</p>
               <div class="cq-foot">
                 <div class="cq-who"><p class="a">Mark Hodgson</p><p class="src">Head Coach, Brazilian Soccer Schools</p></div>
-                <span class="cq-crest"><img src="img/logo-bss.png" alt="Brazilian Soccer Schools"></span>
+                <span class="cq-crest"><img src="img/logo-bss-ball.png" alt="Brazilian Soccer Schools"></span>
               </div>
             </div>
             <div class="case-quote">
@@ -1241,7 +1257,7 @@
               <p class="q">"Joe is an incredibly hard working young man who is always willing to push himself to his limits, but also strives to help everyone he works with, making him an excellent team player."</p>
               <div class="cq-foot">
                 <div class="cq-who"><p class="a">Mark Hodgson</p><p class="src">Head Coach, Brazilian Soccer Schools</p></div>
-                <span class="cq-crest"><img src="img/logo-bss.png" alt="Brazilian Soccer Schools"></span>
+                <span class="cq-crest"><img src="img/logo-bss-ball.png" alt="Brazilian Soccer Schools"></span>
               </div>
             </div>
             <div class="case-quote ref">
@@ -1359,7 +1375,7 @@
               <p class="q">"Superb two-footed technician with vision and awareness. Dominates through intelligence and calmness in possession."</p>
               <div class="cq-foot">
                 <div class="cq-who"><p class="a">Mark Hodgson</p><p class="src">Head Coach, Brazilian Soccer Schools</p></div>
-                <span class="cq-crest"><img src="img/logo-bss.png" alt="Brazilian Soccer Schools"></span>
+                <span class="cq-crest"><img src="img/logo-bss-ball.png" alt="Brazilian Soccer Schools"></span>
               </div>
             </div>
             <div class="case-quote">

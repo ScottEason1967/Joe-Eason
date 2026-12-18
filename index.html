@@ -1128,6 +1128,14 @@
       .h8-centre .hub8-stage { order: 4; width: min(100%, calc((100vh - 285px) * 0.7314)); width: min(100%, calc((100svh - 285px) * 0.7314)); margin: 0 auto; }  /* the whole 8 on screen under the films */
       .h8-centre .m8card { order: 5; } .h8-facts { order: 6; } .h8 .hero-sub { order: 7; } .h8 .hero-extra { order: 8; } .h8-badges { order: 9; } .h8-centre .hub-mobile { order: 10; }
     }
+  
+/* 18 Dec 2026: quote cards across the site - a coloured stripe (the section's colour on the Complete 8 and Centre-Back pages, blue into amber elsewhere), a faint quote mark, white card with a soft shadow */
+.q-card, .case-quote:not(.placeholder) { position: relative; background: #fff !important; border: 1px solid var(--border-lt) !important; border-radius: 10px !important; box-shadow: 0 2px 10px rgba(0,32,64,0.06); padding-left: 20px !important; overflow: hidden; }
+.q-card::before, .case-quote:not(.placeholder)::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--qc, linear-gradient(180deg, #5aa9ff, #FFB91D)); }
+.q-card::after, .case-quote:not(.placeholder)::after { content: '\201C'; position: absolute; right: 12px; top: -10px; font: 700 78px/1 Georgia, 'Times New Roman', serif; color: var(--qs, #FFB91D); opacity: 0.16; pointer-events: none; }
+.q-card > *, .case-quote > * { position: relative; z-index: 1; }
+.case-quote:not(.placeholder) .qkind, .q-card.wc .q-badge { background: color-mix(in srgb, var(--qs, #5aa9ff) 15%, #fff) !important; color: var(--qd, #005EB8) !important; }
+.q-card.wc .q-badge { align-self: flex-start !important; }
   </style>
 </head>
 <body>

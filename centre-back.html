@@ -630,6 +630,29 @@
     .kb-stats .case-stat .v { font-size: 1.45rem; background: linear-gradient(90deg, #1f7a45, #6a4fd6); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .kb-stats .case-stat .l { line-height: 1.3; }
     @media (max-width: 560px) { .kb-stats { gap: 6px; } .kb-stats .case-stat { padding: 12px 4px 10px; } .kb-stats .case-stat .v { font-size: 1.15rem; } .kb-stats .case-stat .l { font-size: 8.5px; letter-spacing: 0.3px; } }
+  
+    /* 18 Dec 2026: the plain number tiles in each section take that section's Modern 5 colour (01-02 green, 04-05 purple); the physical colours (amber jumps etc.) stay */
+    .cb-panel.g5d .case-stat:not([class*="sc-"]), .cb-panel.g5b .case-stat:not([class*="sc-"]) { position: relative; border-top: 0; overflow: hidden; }
+    .cb-panel.g5d .case-stat:not([class*="sc-"])::before, .cb-panel.g5b .case-stat:not([class*="sc-"])::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; }
+    .cb-panel.g5d .case-stat:not([class*="sc-"]) { background: rgba(47,168,102,0.08); border-color: rgba(47,168,102,0.25); }
+    .cb-panel.g5d .case-stat:not([class*="sc-"])::before { background: #2FA866; }
+    .cb-panel.g5d .case-stat:not([class*="sc-"]) .v { color: #1f7a45; }
+    .cb-panel.g5b .case-stat:not([class*="sc-"]) { background: rgba(155,123,255,0.09); border-color: rgba(155,123,255,0.28); }
+    .cb-panel.g5b .case-stat:not([class*="sc-"])::before { background: #9B7BFF; }
+    .cb-panel.g5b .case-stat:not([class*="sc-"]) .v { color: #6a4fd6; }
+    /* and on phones a row of three stays three across, so nothing is left on its own */
+    @media (max-width: 560px) {
+      .case-stats:has(> .case-stat:nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .case-stats:has(> .case-stat:nth-child(3):last-child) .case-stat { padding: 12px 4px 10px; }
+      .case-stats:has(> .case-stat:nth-child(3):last-child) .case-stat .v { font-size: 1.1rem; }
+      .case-stats:has(> .case-stat:nth-child(3):last-child) .case-stat .l { font-size: 8.5px; letter-spacing: 0.3px; line-height: 1.3; }
+      .case-stats:has(> .case-stat:nth-child(3):last-child) .case-stat .b { font-size: 7.5px; padding: 2px 4px; }
+    }
+  
+    /* 18 Dec 2026: quote cards take their section's Modern 5 colour */
+    .cb-panel.g5d { --qc: #2FA866; --qs: #2FA866; --qd: #1f7a45; }
+    .cb-panel.g5h { --qc: linear-gradient(180deg, #2FA866, #9B7BFF); --qs: #6f8fd0; --qd: #4a5bb0; }
+    .cb-panel.g5b { --qc: #9B7BFF; --qs: #9B7BFF; --qd: #6a4fd6; }
   </style>
 </head>
 <body>
@@ -867,7 +890,7 @@
               <p class="q">"He has now developed into an extremely strong and physical athlete. This allows him to not only cover huge distances during games, but also dominate physically due to his height and strength."</p>
               <div class="cq-foot">
                 <div class="cq-who"><p class="a">Mark Hodgson</p><p class="src">Head Coach, Brazilian Soccer Schools</p></div>
-                <span class="cq-crest"><img src="img/logo-bss.png" alt="Mark Hodgson"></span>
+                <span class="cq-crest"><img src="img/logo-bss-ball.png" alt="Mark Hodgson"></span>
               </div>
             </div>
           </div>
@@ -924,7 +947,7 @@
               <p class="q">"From a technical aspect I can't speak highly enough of Joe and would say this is his outstanding attribute. Superb with both right and left foot in terms of close ball control, first touch and short passing."</p>
               <div class="cq-foot">
                 <div class="cq-who"><p class="a">Mark Hodgson</p><p class="src">Head Coach, Brazilian Soccer Schools</p></div>
-                <span class="cq-crest"><img src="img/logo-bss.png" alt="Mark Hodgson"></span>
+                <span class="cq-crest"><img src="img/logo-bss-ball.png" alt="Mark Hodgson"></span>
               </div>
             </div>
           </div>

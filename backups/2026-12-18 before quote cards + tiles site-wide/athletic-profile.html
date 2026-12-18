@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Physical Profile — Joe Eason</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="img/favicon-64.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* PHYSICAL — same structure as the futsal site's Physical page, built for 11-a-side */
+    :root { --pw: #CE1126; }
+    .pg-header { padding: 40px 0 14px; }
+
+    /* header: intro + testing-partner logos top-right */
+    .ph-head { display: grid; grid-template-columns: 1.3fr 0.85fr; gap: 32px; align-items: center; }
+    .ph-logos { display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
+    .ph-logo { border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 4px 16px rgba(0,32,64,0.20); }
+    .ph-logo-pf { background: #000; padding: 9px 13px; }
+    .ph-logo-pf img { height: 40px; width: auto; display: block; }
+    .ph-logo-gh { background: #fff; padding: 8px 14px; }
+    .ph-logo-gh img { height: 42px; width: auto; display: block; }
+
+    /* Athlete-first block */
+    .af-block { display: grid; grid-template-columns: 1fr 200px; gap: 26px; align-items: stretch; margin-bottom: 22px; padding-bottom: 22px; border-bottom: 1px solid var(--border-lt); }
+    .af-text p { font-size: 0.95rem; color: var(--text); line-height: 1.75; margin-bottom: 12px; }
+    .af-text p strong { color: var(--blue-deep); }
+    .af-photo { margin: 0; height: 100%; display: flex; flex-direction: column; }
+    .af-media { border-radius: 12px; overflow: hidden; background: #0a1a2e; box-shadow: 0 8px 24px rgba(0,0,0,0.18); flex: 1 1 auto; min-height: 260px; }
+    .af-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+    .af-jumps { display: grid; grid-template-columns: 140px 140px 140px 1fr; gap: 12px; margin-top: 16px; align-items: stretch; }
+    .af-jumps figure { margin: 0; }
+    .af-jumps .jm { border-radius: 10px; overflow: hidden; background: #0a1a2e; box-shadow: 0 4px 14px rgba(0,0,0,0.14); aspect-ratio: 4/5; }
+    .af-jumps .jm img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* the single-leg box jump plays on its own, silently, beside the two jump photos */
+    .af-jumps .jm { position: relative; }
+    .af-jumps .jm video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+    .af-jumps .jm-tag { position: absolute; left: 6px; right: 6px; bottom: 6px; text-align: center; padding: 3px 4px; border-radius: 4px; background: var(--amber); color: var(--blue-deep); font-size: 9px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; line-height: 1.2; }
+    @media (max-width: 1100px) { .af-jumps { grid-template-columns: repeat(3, 1fr); } .af-jumps .c8-tile { grid-column: 1 / -1; min-height: 96px; } }
+    /* films tab: the landscape sprint film on top, exactly as wide as the three portrait films beneath it */
+    .v-break { flex-basis: 100%; height: 0; }
+    /* every film the same height on a row, so the tops and bottoms line up */
+    @media (min-width: 901px) { .v-grid .v-frame { flex: none; height: 352px; min-height: 0; } .v-grid .v-body { flex: 1; } .v-grid .v-card.card-landscape { width: 626px; } }
+
+    /* Complete 8 tile — where the numbers show up in his game */
+    .c8-tile { position: relative; display: flex; overflow: hidden; text-decoration: none; background: #082047; border: 1.5px solid rgba(255,255,255,0.16); border-radius: 12px; transition: border-color .16s, transform .16s; }
+    .c8-tile:hover { border-color: var(--amber); transform: translateY(-2px); }
+    .c8-tile .thumb { position: absolute; inset: 0; background-size: cover; background-position: center 30%; opacity: 0.5; transition: opacity .2s; }
+    .c8-tile:hover .thumb { opacity: 0.68; }
+    .c8-tile .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(3,13,36,0.95), rgba(3,13,36,0.62) 60%, rgba(3,13,36,0.5)); }
+    .c8-tile .row { position: relative; z-index: 2; flex: 1; display: flex; align-items: center; gap: 14px; padding: 15px 19px; }
+    .c8-tile .ico { width: 44px; height: 44px; border-radius: 11px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--amber); line-height: 1; }
+    .c8-tile .txt { flex: 1; min-width: 0; }
+    .c8-tile .role { display: block; font-size: 9px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: var(--amber); margin-bottom: 3px; }
+    .c8-tile .name { display: block; font-family: var(--font-display); font-size: 1.18rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; line-height: 1.04; color: #fff; }
+    .c8-tile .strap { display: block; font-size: 11.5px; color: rgba(255,255,255,0.82); margin-top: 4px; line-height: 1.35; }
+    .c8-tile .go { flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%; background: var(--amber); color: var(--blue-deep); display: flex; align-items: center; justify-content: center; font-size: 14px; box-shadow: 0 3px 10px rgba(0,0,0,0.35); }
+
+    /* On-page tabs */
+    .phys-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 24px; scroll-margin-top: 84px; }
+    .phys-tabs .ptab { flex: 1 1 200px; font-family: var(--font-display); font-size: 1.02rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; padding: 15px 18px; border: 1.5px solid var(--border-lt); background: #f1f5f9; color: var(--text); border-radius: 10px; cursor: pointer; transition: background .15s, color .15s, border-color .15s; text-align: left; }
+    .phys-tabs .ptab:hover { border-color: var(--amber); }
+    .phys-tabs .ptab.active { background: var(--blue-deep); color: #fff; border-color: var(--blue-deep); }
+    .phys-panel { display: none; animation: pfade .22s ease; }
+    .phys-panel.active { display: block; }
+    @keyframes pfade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .phys-panel > .sec-sub { max-width: none; margin-bottom: 20px; }
+
+    /* Test Results */
+    .res-groups, .means-groups { display: flex; flex-direction: column; gap: 20px; }
+    .rg-head { display: flex; align-items: center; gap: 9px; font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; padding-bottom: 7px; border-bottom: 2px solid var(--border-lt); }
+    .rg-tiles { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
+    .rg-speed .rg-tiles { grid-template-columns: repeat(4, 1fr); }
+    .p-tile { padding: 20px 14px 16px; text-align: center; border: 1px solid var(--border-lt); border-top: 3px solid var(--border-lt); border-radius: 10px; }
+    .p-tile .v { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; line-height: 1; }
+    .p-tile .l { font-size: 10px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; margin-top: 6px; }
+    .p-tile .b { display: inline-block; margin-top: 6px; padding: 2px 6px; border-radius: 6px; font-size: 8.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; background: rgba(0,103,71,0.10); color: var(--green); }
+    .p-tile .src { font-size: 10.5px; color: var(--text-sec); line-height: 1.4; margin-top: 7px; }
+    .rg-speed .rg-head { color: var(--blue); border-bottom-color: rgba(0,94,184,0.5); }
+    .rg-jump  .rg-head { color: #a9741a; border-bottom-color: rgba(255,185,29,0.7); }
+    .rg-power .rg-head { color: var(--pw); border-bottom-color: rgba(206,17,38,0.45); }
+    .rg-core  .rg-head { color: var(--green); border-bottom-color: rgba(0,103,71,0.45); }
+    .rg-speed .p-tile { background: rgba(0,94,184,0.06); border-top-color: var(--blue); }
+    .rg-jump  .p-tile { background: rgba(255,185,29,0.13); border-top-color: var(--amber); }
+    .rg-power .p-tile { background: rgba(206,17,38,0.06); border-top-color: var(--pw); }
+    .rg-core  .p-tile { background: rgba(0,103,71,0.06); border-top-color: var(--green); }
+    .rg-speed .v { color: var(--blue-deep); }
+    .rg-jump  .v { color: #8a6412; }
+    .rg-power .v { color: var(--pw); }
+    .rg-core  .v { color: var(--green); }
+
+    /* What the Numbers Mean */
+    .sc-row { display: grid; grid-template-columns: 210px 1fr; gap: 24px; align-items: center; padding: 20px 24px; border-radius: 10px; border: 1px solid var(--border-lt); margin-bottom: 10px; }
+    .res-group .sc-row:last-child { margin-bottom: 0; }
+    .rg-speed .sc-row { background: rgba(0,94,184,0.05); border-left: 3px solid var(--blue); }
+    .rg-jump  .sc-row { background: rgba(255,185,29,0.10); border-left: 3px solid var(--amber); }
+    .rg-power .sc-row { background: rgba(206,17,38,0.05); border-left: 3px solid var(--pw); }
+    .rg-core  .sc-row { background: rgba(0,103,71,0.05); border-left: 3px solid var(--green); }
+    .sc-metric { text-align: center; }
+    .sc-metric .v { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; line-height: 1; }
+    .sc-metric .l { font-size: 10px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; margin-top: 6px; }
+    .sc-translate { font-size: 0.9rem; color: var(--text-sec); line-height: 1.7; }
+    .sc-translate strong { color: var(--blue-deep); font-weight: 700; }
+    .sc-game { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; }
+    .sc-game-l { font-size: 9.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; margin-right: 2px; }
+    .sc-c8 { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 14px; background: #fff; border: 1px solid var(--border); font-size: 11px; font-weight: 800; letter-spacing: 0.3px; color: var(--blue-deep); text-decoration: none; transition: border-color .15s, background .15s; }
+    .sc-c8:hover { border-color: var(--amber); background: rgba(255,185,29,0.10); }
+
+    /* The Tests on Film */
+    .v-grid { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; align-items: stretch; }
+    .v-card { background: var(--card); border: 1px solid var(--border-lt); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,32,64,0.06); display: flex; flex-direction: column; }
+    .v-card.card-portrait { width: 198px; }
+    .v-card.card-landscape { width: 622px; }
+    .v-frame { position: relative; background: #000; flex: 1 1 auto; min-height: 340px; cursor: pointer; overflow: hidden; }
+    .v-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .v-frame img.poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .v-frame .play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; border-radius: 50%; background: rgba(0,48,135,0.92); border: 2px solid rgba(255,255,255,0.95); display: flex; align-items: center; justify-content: center; z-index: 2; box-shadow: 0 6px 18px rgba(0,0,0,0.35); transition: background .2s, transform .2s; }
+    .v-frame:hover .play { background: var(--blue); transform: translate(-50%, -50%) scale(1.08); }
+    .v-frame .play i { color: #fff; font-size: 1rem; margin-left: 3px; }
+    .v-frame.playing .play, .v-frame.playing img.poster, .v-frame.playing .tag { display: none; }
+    .v-frame .tag { position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 4px; background: var(--amber); color: var(--blue-deep); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; z-index: 3; }
+    .v-body { padding: 16px 20px; }
+    .v-body h4 { font-size: 0.95rem; font-weight: 800; color: var(--text); line-height: 1.3; margin-bottom: 4px; }
+    .v-body p { font-size: 0.82rem; color: var(--text-sec); line-height: 1.5; }
+
+    /* What PROformance Say */
+    .pf-ref { display: inline-flex; align-items: center; gap: 9px; margin-top: 22px; padding: 12px 18px; border: 1.5px solid var(--border-lt); border-radius: 10px; background: #fff; text-decoration: none; color: var(--blue-deep); font-size: 0.86rem; font-weight: 800; transition: border-color .15s, transform .15s; }
+    .pf-ref i { color: var(--pw); }
+    .pf-ref:hover { border-color: var(--amber); transform: translateY(-2px); }
+    .q-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: auto; }
+    .q-crest { flex-shrink: 0; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
+    .q-crest img { max-width: 100%; max-height: 40px; width: auto; object-fit: contain; display: block; }
+
+    @media (max-width: 900px) {
+      .ph-head { grid-template-columns: 1fr; }
+      .ph-logos { justify-content: flex-start; }
+      .af-block { grid-template-columns: 1fr; }
+      .sc-row { grid-template-columns: 1fr; gap: 10px; text-align: center; }
+      .sc-game { justify-content: center; }
+      .v-card.card-portrait, .v-card.card-landscape { width: 100%; max-width: 380px; }
+      .v-frame { flex: none; height: auto; }
+      .v-frame.f-portrait { aspect-ratio: 408 / 720; }
+      .v-frame.f-landscape { aspect-ratio: 16 / 9; }
+      .rg-tiles, .rg-speed .rg-tiles { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .af-photo { height: auto; }
+      .af-media { flex: none; min-height: 0; aspect-ratio: 951/1600; max-width: 220px; }
+      .af-jumps { grid-template-columns: repeat(3, 1fr); }
+      .af-jumps .c8-tile { grid-column: 1 / -1; min-height: 96px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="wrap">
+    <a href="index.html" class="nav-brand">Joe <em>Eason</em><span class="nav-8" aria-hidden="true"><span class="n8">8<span class="n8-disc"><i class="fas fa-star"></i></span></span></span></a>
+    <button class="nav-ham" id="navHam"><i class="fas fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="central-midfielder.html">The Complete 8</a></li>
+      <li><a href="centre-back.html">Centre-Back</a></li>
+      <li><a href="athletic-profile.html" class="on">Physical</a></li>
+      <li><a href="highlights.html">Highlights</a></li>
+      <li><a href="appearances.html">Appearances</a></li>
+      <li><a href="bio.html">Bio</a></li>
+      <li><a href="training.html">Training</a></li>
+      <li><a href="futsal.html">Futsal</a></li>
+      <li><a href="references.html">References</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="pg-header">
+  <div class="wrap ph-head">
+    <div class="ph-head-text">
+      <div class="pg-label">Physical Profile &middot; PROformance</div>
+      <h1>The Physical Base</h1>
+      <p>Nine years of continuous strength &amp; conditioning testing at PROformance Athlete Development, all independently measured. Figures shown are Joe's best verified results, with where and when each was recorded.</p>
+    </div>
+    <div class="ph-logos">
+      <span class="ph-logo ph-logo-pf"><img src="img/logo-proformance-trim.png" alt="PROformance Athlete Development"></span>
+      <span class="ph-logo ph-logo-gh"><img src="img/crest-gateshead.png" alt="Gateshead Academy"></span>
+    </div>
+  </div>
+</div>
+
+<section class="sec">
+  <div class="wrap fi">
+
+    <div class="af-block">
+      <div class="af-text">
+        <div class="sec-label">Built for the middle of the park</div>
+        <div class="sec-title">Athlete first</div>
+        <p>Joe plays box-to-box in senior men's football, on top of <strong>nine years</strong> of independent strength &amp; conditioning with PROformance. That athletic platform is what the modern central midfielder is built on: the engine to press and recover, the power to win duels, and the frame to hold his own in the middle of the park.</p>
+        <p>He is also genuinely <strong>quick</strong> &mdash; verified elite times over 5m, 10m and 30m, topping out at <strong>34&nbsp;km/h</strong>. Rare pace on a 6'2", 85kg frame, and it's what lets him recover ground after a turnover and still arrive in the box at the other end.</p>
+        <div class="af-jumps">
+          <figure><div class="jm"><img src="img/photo-jump-squat.jpg" alt="Joe loading the squat phase before take-off"></div></figure>
+          <figure><div class="jm"><img src="img/photo-jump-airborne.jpg" alt="Joe airborne at the peak of the jump"></div></figure>
+          <figure><div class="jm"><video src="videos/test-single-leg-jump.mp4" poster="img/poster-single-leg-jump.jpg" autoplay muted loop playsinline preload="auto" aria-label="Single-leg box jump onto a 105cm box"></video><span class="jm-tag">Single-leg &middot; 105cm</span></div></figure>
+          <a href="central-midfielder.html" class="c8-tile" aria-label="The Complete 8 — where the numbers show up in his game">
+            <span class="thumb" style="background-image:url('img/thumb-complete8.jpg')"></span>
+            <span class="shade"></span>
+            <span class="row"><span class="ico">8</span><span class="txt"><span class="role">The Complete 8</span><span class="name">Where it shows up</span><span class="strap">The numbers in his game, competency by competency.</span></span><span class="go"><i class="fas fa-arrow-right"></i></span></span>
+          </a>
+        </div>
+      </div>
+      <figure class="af-photo">
+        <div class="af-media"><img src="img/photo-match.jpg" alt="Joe Eason in senior men's football"></div>
+      </figure>
+    </div>
+
+    <div class="phys-tabs" id="tests" role="tablist">
+      <button class="ptab active" data-ptab="results" type="button">Test Results</button>
+      <button class="ptab" data-ptab="means" type="button">What the Numbers Mean</button>
+      <button class="ptab" data-ptab="film" type="button">The Tests on Film</button>
+    </div>
+
+    <!-- TEST RESULTS -->
+    <div class="phys-panel active" id="ptab-results">
+      <p class="sec-sub">Elite-benchmarked results, grouped by speed, jumping, power and core &mdash; with the source and date for each.</p>
+      <div class="res-groups">
+        <div class="res-group rg-speed">
+          <div class="rg-head"><i class="fas fa-gauge-high"></i> Speed</div>
+          <div class="rg-tiles">
+            <div class="p-tile"><div class="v">0.91s</div><div class="l">5m Sprint</div><span class="b">Elite</span><div class="src">PROformance &middot; Dec 2025</div></div>
+            <div class="p-tile"><div class="v">1.62s</div><div class="l">10m Sprint</div><span class="b">Elite</span><div class="src">PROformance &middot; Dec 2025</div></div>
+            <div class="p-tile"><div class="v">3.89s</div><div class="l">30m Sprint</div><span class="b">Elite</span><div class="src">Speed gates &middot; Gateshead Academy</div></div>
+            <div class="p-tile"><div class="v">34 km/h</div><div class="l">Top Speed</div><span class="b">Elite</span><div class="src">Max in-match speed &middot; verified on three platforms</div></div>
+          </div>
+        </div>
+        <div class="res-group rg-jump">
+          <div class="rg-head"><i class="fas fa-arrow-up"></i> Jumping</div>
+          <div class="rg-tiles">
+            <div class="p-tile"><div class="v">60.1cm</div><div class="l">Countermovement Jump</div><span class="b">Elite</span><div class="src">Personal best &middot; Aug 2025</div></div>
+            <div class="p-tile"><div class="v">62.5cm</div><div class="l">Abalakov Jump</div><span class="b">Elite</span><div class="src">Personal best &middot; Dec 2025 &middot; first to 60cm+ at PROformance</div></div>
+            <div class="p-tile"><div class="v">305cm</div><div class="l">Broad Jump</div><span class="b">Elite</span><div class="src">Personal best &middot; 3m+ verified</div></div>
+          </div>
+        </div>
+        <div class="res-group rg-power">
+          <div class="rg-head"><i class="fas fa-dumbbell"></i> Power</div>
+          <div class="rg-tiles">
+            <div class="p-tile"><div class="v">3.7&times; BW</div><div class="l">Mid-Thigh Pull</div><span class="b">Elite</span><div class="src">Isometric &middot; peak force 3.7&times; bodyweight</div></div>
+            <div class="p-tile"><div class="v">2.95 m/s</div><div class="l">Drop Jump RSI</div><span class="b">Elite</span><div class="src">Reactive Strength Index &middot; Personal best Dec 2025</div></div>
+            <div class="p-tile"><div class="v">6'2" &middot; 85kg</div><div class="l">Frame</div></div>
+          </div>
+        </div>
+        <div class="res-group rg-core">
+          <div class="rg-head"><i class="fas fa-child-reaching"></i> Core</div>
+          <div class="rg-tiles">
+            <div class="p-tile"><div class="v">2:35</div><div class="l">Plank</div></div>
+            <div class="p-tile"><div class="v">2:16</div><div class="l">Side Plank (R)</div></div>
+            <div class="p-tile"><div class="v">2:16</div><div class="l">Side Plank (L)</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHAT THE NUMBERS MEAN -->
+    <!-- 'In his game': every part of The Complete 8 each number feeds, strongest first -->
+    <div class="phys-panel" id="ptab-means">
+      <p class="sec-sub">Each verified number translated into a demand of the central midfield role in 11-a-side football &mdash; and linked to the parts of The Complete 8 where you can see it.</p>
+      <div class="means-groups">
+        <div class="res-group rg-speed">
+          <div class="rg-head"><i class="fas fa-gauge-high"></i> Speed</div>
+          <div class="sc-row">
+            <div class="sc-metric"><div class="v">0.91s</div><div class="l">5m sprint</div></div>
+            <div class="sc-translate"><strong>Sharpness off the mark.</strong> Most of a central midfielder&rsquo;s sprints are short ones &mdash; spinning away from his man after receiving on the half-turn, getting back goal-side when the ball turns over, or breaking away with it. Elite over 5m is that sharpness.<div class="sc-game"><span class="sc-game-l">In his game</span><a class="sc-c8" href="central-midfielder.html#skill-3">Press Resistance &rarr;</a><a class="sc-c8" href="central-midfielder.html#skill-7">Winning the Battles &rarr;</a><a class="sc-c8" href="central-midfielder.html#skill-1">Driving the Team Forward &rarr;</a><a class="sc-c8" href="central-midfielder.html#skill-6">Screening the Back Four &rarr;</a></div></div>
+          </div>
+          <div class="sc-row">
+            <div class="sc-metric"><div class="v">34 km/h</div><div class="l">Top speed</div></div>
+            <div class="sc-translate"><strong>Recovery runs &mdash; and running with the ball.</strong> Top-end pace decides whether a box-to-box midfielder gets back goal-side after a turnover, and whether he gets away when he breaks forward with the ball. Verified across PROformance testing, STATSports GPS in match and PlayerMaker boot data.<div class="sc-game"><span class="sc-game-l">In his game</span><a class="sc-c8" href="central-midfielder.html#skill-7">Winning the Battles &rarr;</a><a class="sc-c8" href="central-midfielder.html#skill-1">Driving the Team Forward &rarr;</a><a class="sc-c8" href="central-midfielder.html#skill-6">Screening the Back Four &rarr;</a></div></div>
+          </div>
+        </div>
+        <div class="res-group rg-jump">
+          <div class="rg-head"><i class="fas fa-arrow-up"></i> Jumping</div>
+          <div class="sc-row">
+            <div class="sc-metric"><div class="v">62.5cm</div><div class="l">Abalakov jump</div></div>
+            <div class="sc-translate"><strong>Winning the ball in the air.</strong> The Abalakov is a jump with an arm swing &mdash; the closest test to rising for a header. Aerial duels in midfield, defending set pieces and contesting the second ball: elite vertical power means he gets to the ball first when it hangs.<div class="sc-game"><span class="sc-game-l">In his game</span><a class="sc-c8" href="central-midfielder.html#skill-7">Winning the Battles &rarr;</a></div></div>
+          </div>
+          <div class="sc-row">
+            <div class="sc-metric"><div class="v">305cm</div><div class="l">Broad jump</div></div>
+            <div class="sc-translate"><strong>Take-off power.</strong> Three metres from a standing start is explosive power off two feet &mdash; the spring behind attacking a header, and the drive in his first strides when he has to get back or when he breaks away with the ball.<div class="sc-game"><span class="sc-game-l">In his game</span><a class="sc-c8" href="central-midfielder.html#skill-7">Winning the Battles &rarr;</a><a class="sc-c8" href="central-midfielder.html#skill-1">Driving the Team Forward &rarr;</a></div></div>
+          </div>
+        </div>
+        <div class="res-group rg-power">
+          <div class="rg-head"><i class="fas fa-dumbbell"></i> Power</div>
+          <div class="sc-row">
+            <div class="sc-metric"><div class="v">3.7&times; BW</div><div class="l">Mid-thigh pull</div></div>
+            <div class="sc-translate"><strong>Raw power.</strong> Peak force at 3.7 times bodyweight is what goes into a tackle, into a challenge in the air, and into holding a man off while he carries.<div class="sc-game"><span class="sc-game-l">In his game</span><a class="sc-c8" href="central-midfielder.html#skill-6">Screening the Back Four &rarr;</a><a class="sc-c8" href="central-midfielder.html#skill-7">Winning the Battles &rarr;</a><a class="sc-c8" href="central-midfielder.html#skill-1">Driving the Team Forward &rarr;</a></div></div>
+          </div>
+          <div class="sc-row">
+            <div class="sc-metric"><div class="v">2.95 m/s</div><div class="l">Drop jump RSI</div></div>
+            <div class="sc-translate"><strong>Springiness.</strong> The drop jump is a step off a box, then straight back up as high and as fast as possible. RSI measures how high he gets against how little time his feet spend on the ground &mdash; the spring behind sharp first steps and quick turns.<div class="sc-game"><span class="sc-game-l">In his game</span><a class="sc-c8" href="central-midfielder.html#skill-3">Press Resistance &rarr;</a><a class="sc-c8" href="central-midfielder.html#skill-7">Winning the Battles &rarr;</a></div></div>
+          </div>
+          <div class="sc-row">
+            <div class="sc-metric"><div class="v">6'2" &middot; 85kg</div><div class="l">Frame</div></div>
+            <div class="sc-translate"><strong>Hard to get the ball off.</strong> Size and mass that make him difficult to shift when he carries, receives or turns &mdash; and a genuine presence in the air and in the tackle.<div class="sc-game"><span class="sc-game-l">In his game</span><a class="sc-c8" href="central-midfielder.html#skill-1">Driving the Team Forward &rarr;</a><a class="sc-c8" href="central-midfielder.html#skill-3">Press Resistance &rarr;</a><a class="sc-c8" href="central-midfielder.html#skill-7">Winning the Battles &rarr;</a><a class="sc-c8" href="central-midfielder.html#skill-6">Screening the Back Four &rarr;</a></div></div>
+          </div>
+        </div>
+        <div class="res-group rg-core">
+          <div class="rg-head"><i class="fas fa-child-reaching"></i> Core</div>
+          <div class="sc-row">
+            <div class="sc-metric"><div class="v">2:35</div><div class="l">Plank &middot; 2:16 each side</div></div>
+            <div class="sc-translate"><strong>Strength through the middle.</strong> Trunk strength is the platform the power comes from &mdash; holding his ground in the tackle, staying up in contact when he carries, and controlling his body in the air.<div class="sc-game"><span class="sc-game-l">In his game</span><a class="sc-c8" href="central-midfielder.html#skill-6">Screening the Back Four &rarr;</a><a class="sc-c8" href="central-midfielder.html#skill-7">Winning the Battles &rarr;</a><a class="sc-c8" href="central-midfielder.html#skill-1">Driving the Team Forward &rarr;</a></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THE TESTS ON FILM -->
+    <div class="phys-panel" id="ptab-film">
+      <p class="sec-sub">Click any video to play in place &mdash; testing sessions filmed at PROformance.</p>
+      <div class="v-grid">
+        <div class="v-card card-landscape">
+          <div class="v-frame f-landscape" data-src="videos/test-running-2.mp4">
+            <img class="poster" src="img/poster-test-running-2.jpg" alt="Sprint testing on track — session 1">
+            <div class="tag">Sprint &middot; Session 1</div>
+            <div class="play"><i class="fas fa-play"></i></div>
+          </div>
+          <div class="v-body"><h4>Track sprint testing &middot; session 1</h4><p>Sprint session on the track &mdash; top-end pace repeated and confirmed across the run.</p></div>
+        </div>
+        <div class="v-break" aria-hidden="true"></div>
+        <div class="v-card card-portrait">
+          <div class="v-frame f-portrait" data-src="videos/test-running-1.mp4">
+            <img class="poster" src="img/poster-run1.jpg" alt="Sprint testing — session 2">
+            <div class="tag">Sprint &middot; Session 2</div>
+            <div class="play"><i class="fas fa-play"></i></div>
+          </div>
+          <div class="v-body"><h4>Sprint testing &middot; session 2</h4><p>Best verified times: 5m 0.91s &middot; 10m 1.62s &middot; top speed 34 km/h.</p></div>
+        </div>
+        <div class="v-card card-portrait">
+          <div class="v-frame f-portrait" data-src="videos/test-jumping.mp4">
+            <img class="poster" src="img/poster-jump.jpg" alt="Jump testing at PROformance">
+            <div class="tag">Jumping</div>
+            <div class="play"><i class="fas fa-play"></i></div>
+          </div>
+          <div class="v-body"><h4>Jump testing compilation</h4><p>CMJ, Abalakov, broad &amp; box jumps. Verified: CMJ 60.1cm &middot; Abalakov 62.5cm &middot; broad 305cm.</p></div>
+        </div>
+        <div class="v-card card-portrait">
+          <div class="v-frame f-portrait" data-src="videos/test-single-leg-jump.mp4">
+            <img class="poster" src="img/poster-single-leg-jump.jpg" alt="Single-leg box jump onto a 105cm box at PROformance">
+            <div class="tag">Jumping</div>
+            <div class="play"><i class="fas fa-play"></i></div>
+          </div>
+          <div class="v-body"><h4>Single-leg box jump</h4><p>Take-off from one leg onto a 105cm box stack: 15cm, 30cm and 60cm.</p></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHAT PROFORMANCE SAY -->
+<section class="sec">
+  <div class="wrap fi">
+    <div class="sec-label">Feedback</div>
+    <div class="sec-title">What PROformance Say</div>
+    <div class="g2" style="margin-top: 26px;">
+      <div class="q-card wc">
+        <p class="qt">Joe continues to impress the team every testing block, his ability to produce power is shown in his improvement in his vertical jumps, hitting a huge 62.5cm on his Abalakov test. As well as improving his broadjump to 305cm, which is scary good!</p>
+        <div class="q-foot">
+          <div class="q-who"><p class="qa">PROformance Coaching Team</p><p class="qr">December 2025</p></div>
+          <span class="q-crest"><img src="img/logo-proformance.jpg" alt="PROformance" style="border-radius:8px"></span>
+        </div>
+      </div>
+      <div class="q-card wc">
+        <p class="qt">Joe continues to impress us over and over again. Joe has finally reached the 60cm mark for his jumps, which was a target we set a while back. Joe continues to add mass and develop into his body, which will benefit him massively now he is playing regular mens football.</p>
+        <div class="q-foot">
+          <div class="q-who"><p class="qa">PROformance Coaching Team</p><p class="qr">August 2025</p></div>
+          <span class="q-crest"><img src="img/logo-proformance.jpg" alt="PROformance" style="border-radius:8px"></span>
+        </div>
+      </div>
+      <div class="q-card wc">
+        <p class="qt">This block has been Joe's best one yet. We have seen huge upwards shift in power and speed even with his added mass of 3kg! Joe currently has the 5 & 10m speed records on the new speed gates.</p>
+        <div class="q-foot">
+          <div class="q-who"><p class="qa">PROformance Coaching Team</p><p class="qr">April 2025</p></div>
+          <span class="q-crest"><img src="img/logo-proformance.jpg" alt="PROformance" style="border-radius:8px"></span>
+        </div>
+      </div>
+      <div class="q-card wc">
+        <p class="qt">I have never met anyone as determined as Joe. His resilience through growth challenges was remarkable. Today he's a robust, intelligent athlete who's a pleasure to coach.</p>
+        <div class="q-foot">
+          <div class="q-who"><p class="qa">Lee Moore MSc ASCC, Head Coach, PROformance</p><p class="qr">9 years coaching Joe</p></div>
+          <span class="q-crest"><img src="img/logo-proformance.jpg" alt="PROformance" style="border-radius:8px"></span>
+        </div>
+      </div>
+    </div>
+    <a class="pf-ref" href="docs/reference-moore.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> Read Lee Moore's full written reference &rarr;</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <p>&copy; 2026 Joe Eason</p>
+  </div>
+</footer>
+
+<script>
+const ham = document.getElementById('navHam');
+const links = document.getElementById('navLinks');
+if (ham) {
+  ham.addEventListener('click', () => links.classList.toggle('on'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('on')));
+}
+document.querySelectorAll('.fi').forEach(el => {
+  new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }).observe(el);
+});
+
+// On-page tabs
+document.querySelectorAll('.ptab').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.ptab').forEach(b => b.classList.toggle('active', b === btn));
+  const id = 'ptab-' + btn.dataset.ptab;
+  document.querySelectorAll('.phys-panel').forEach(p => p.classList.toggle('active', p.id === id));
+}));
+
+// Click-to-play native videos
+document.querySelectorAll('.v-frame[data-src]').forEach(frame => {
+  frame.addEventListener('click', (e) => {
+    if (frame.classList.contains('playing') || e.target.tagName === 'VIDEO') return;
+    const v = document.createElement('video');
+    v.src = frame.dataset.src; v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'metadata';
+    v.addEventListener('error', () => { frame.classList.remove('playing'); v.remove(); });
+    frame.appendChild(v);
+    frame.classList.add('playing');
+  });
+});
+
+// Arriving via athletic-profile.html#tests: land on the tabs, and re-align once the
+// photos above have loaded in case they pushed the tabs down.
+window.addEventListener('load', () => {
+  if (location.hash === '#tests') document.getElementById('tests')?.scrollIntoView({ block: 'start' });
+});
+</script>
+</body>
+</html>
