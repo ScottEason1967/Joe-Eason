@@ -12,12 +12,12 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://joeeason8.com/">
   <meta property="og:title" content="Joe Eason — Central Midfielder | The Complete 8">
-  <meta property="og:description" content="18-year-old box-to-box midfielder playing senior men's football at Ashington AFC (Step 4). Elite physical profile. Assessed by nine professional clubs.">
+  <meta property="og:description" content="19-year-old box-to-box midfielder playing senior men's football at Ashington AFC (Step 4). Elite physical profile. Assessed by nine professional clubs.">
   <meta property="og:image" content="https://joeeason8.com/img/joe-action.jpg">
   <meta property="og:image:alt" content="Joe Eason in action">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Joe Eason — Central Midfielder | The Complete 8">
-  <meta name="twitter:description" content="18-year-old box-to-box midfielder playing senior men's football at Ashington AFC (Step 4). Elite physical profile. Assessed by nine professional clubs.">
+  <meta name="twitter:description" content="19-year-old box-to-box midfielder playing senior men's football at Ashington AFC (Step 4). Elite physical profile. Assessed by nine professional clubs.">
   <meta name="twitter:image" content="https://joeeason8.com/img/joe-action.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1083,7 +1083,27 @@
     .ki { grid-template-columns: 21px 1fr; }
     .ki-h { grid-column: 2; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 7px; }
     .ki-d { grid-column: 2; }
-</style>
+
+    /* 18 Dec 2026: phone homepage - the name line, then the 8 and its card, then the two film buttons and the stats line; the rest follows. No intro loop on phones. Desktop and tablet unchanged. */
+    @media (max-width: 560px) {
+      .h8-grid { display: flex; flex-direction: column; gap: 14px; padding: 18px 18px 30px; }
+      .h8-centre .m8card, .h8 .hero-btns, .h8-facts, .h8 .hero-sub, .h8 .hero-extra, .h8-badges, .h8-centre .hub-mobile { align-self: stretch; width: 100%; max-width: none; }
+      .h8-id, .h8-centre { display: contents; }
+      .h8 .hero-rule, .h8-loop { display: none; }
+      .h8 .hero-eyebrow { order: 1; margin: 0; }
+      .h8 .h1-row { order: 2; margin: -6px 0 0; }
+      .h8 .h1-row h1 { font-size: 38px; }
+      .h8 .h1-row .joe-chip, .h8 .h1-row .joe-chip > img { width: 46px; height: 46px; }
+      .h8-centre .hub8-stage { order: 3; }
+      .h8-centre .m8card { order: 4; margin: 0; }
+      .h8 .hero-btns { order: 5; }
+      .h8-facts { order: 6; margin: 4px 0 0; }
+      .h8 .hero-sub { order: 7; margin-top: 6px; }
+      .h8 .hero-extra { order: 8; margin-top: -4px; }
+      .h8-badges { order: 9; margin-top: 2px; }
+      .h8-centre .hub-mobile { order: 10; }
+    }
+  </style>
 </head>
 <body>
 
@@ -1130,9 +1150,9 @@
                   loading="eager"
                   allow="autoplay; encrypted-media"
                   referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-      <p class="hero-sub">18-year-old box-to-box midfielder playing senior men's football. Comfortable across the <strong>6, 8 and 10</strong>. Elite physical profile. Assessed by <strong>nine professional clubs</strong>.</p>
+      <p class="hero-sub">19-year-old box-to-box midfielder playing senior men's football. Comfortable across the <strong>6, 8 and 10</strong>. Elite physical profile. Assessed by <strong>nine professional clubs</strong>.</p>
       <p class="hero-extra">No academy background &mdash; every level earned in senior men&rsquo;s football, and selected by four different managers along the way.</p>
-      <div class="h8-facts"><span class="st"><strong>18</strong><small>Age</small></span><span class="st"><strong>6'2"</strong><small>Height</small></span><span class="st"><strong>85kg</strong><small>Weight</small></span><span class="st"><strong>CM</strong><small>Position</small></span></div>
+      <div class="h8-facts"><span class="st"><strong>19</strong><small>Age</small></span><span class="st"><strong>6'2"</strong><small>Height</small></span><span class="st"><strong>85kg</strong><small>Weight</small></span><span class="st"><strong>CM</strong><small>Position</small></span></div>
       <div class="hero-btns">
           <a class="hero-cta" href="https://www.youtube.com/watch?v=ppkaqIYT1OA" target="_blank" rel="noopener" data-vid="ppkaqIYT1OA" data-title="Joe Eason &mdash; highlights film" data-more="central-midfielder.html"><i class="fas fa-play"></i> Watch the highlights film</a>
           <a class="hero-cta hero-cta-2" href="https://www.youtube.com/watch?v=Q0iXkchpsGQ" target="_blank" rel="noopener" data-vid="Q0iXkchpsGQ" data-title="Joe Eason &mdash; 20 minutes v South Shields (Step 2)"><i class="fas fa-play"></i> 20 minutes v South Shields <span>&middot; Step 2</span></a>
@@ -1800,6 +1820,10 @@ document.querySelector('.hero-8')?.addEventListener('click', e => { e.preventDef
   if (mq.addEventListener) mq.addEventListener('change', function () { nums(); if (mq.matches) apply(); else release(); });
   nums(); apply();
 })();
+</script>
+<script>
+/* 18 Dec 2026: no intro loop on phones - remove it before it starts loading */
+(function () { if (!window.matchMedia('(max-width: 560px)').matches) return; var f = document.querySelector('.h8-loop iframe'); if (f) f.remove(); })();
 </script>
 </body>
 </html>
