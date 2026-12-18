@@ -578,6 +578,27 @@
       .h5-extra { order: 6; margin-top: -4px; }
       .h5-photo { order: 7; margin: 4px 0 0; }
     }
+  
+    /* 18 Dec 2026: phone - the card under the 5 becomes two tiles: the video and Joe's evidence */
+    .m5-tiles { display: none; }
+    @media (max-width: 560px) {
+      .h5-centre .m5-card { display: none; }
+      .m5-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; order: 4; align-self: stretch; --gc: #2FA866; }
+      .m5-tiles.gh { --gc: linear-gradient(180deg, #2FA866, #9B7BFF); } .m5-tiles.gb { --gc: #9B7BFF; }
+      .m5-tiles a { position: relative; border-radius: 12px; overflow: hidden; text-decoration: none; box-shadow: 0 10px 28px rgba(0,10,30,.35); -webkit-tap-highlight-color: transparent; }
+      .m5t-v { background: #000; align-self: stretch; }
+      .m5t-v img { width: 100%; height: 100%; object-fit: cover; display: block; aspect-ratio: 16 / 9; }
+      .m5t-pl { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 50%; background: rgba(0,48,135,.95); border: 2px solid #fff; display: none; align-items: center; justify-content: center; color: #fff; }
+      .m5t-pl i { font-size: 15px; margin-left: 3px; }
+      .m5t-soon { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(6,18,44,.82); color: #fff; font: 700 10px/1 var(--font-display); letter-spacing: 1.6px; text-transform: uppercase; padding: 7px 0; text-align: center; }
+      .m5-tiles.has-vid .m5t-pl { display: flex; } .m5-tiles.has-vid .m5t-soon { display: none; }
+      .m5t-e { background: #fff; padding: 10px 10px 10px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
+      .m5t-e::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--gc); }
+      .m5t-k { font: 700 10px/1.2 var(--font-display); letter-spacing: 1.6px; text-transform: uppercase; color: #5b6b7a; }
+      .m5t-b { font-size: 12.5px; line-height: 1.35; color: #0b2350; font-weight: 700; }
+      .m5t-go { display: flex; align-items: center; gap: 6px; font: 700 11px var(--font-display); letter-spacing: 1.2px; text-transform: uppercase; color: #003087; }
+      .m5t-go i { width: 26px; height: 26px; border-radius: 50%; background: #003087; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; }
+    }
   </style>
 </head>
 <body>
@@ -643,6 +664,11 @@
         <div class="m5-cs" id="m5cs">Interceptions, In Behind, Delaying &amp; In the Box</div>
         <p id="m5cd">Reads the danger early: cuts out the pass, gets back in behind, delays his man and defends his box.</p>
         <a class="m5-btn" id="m5go" href="#cb-switch" aria-label="See Joe&rsquo;s evidence">See Joe&rsquo;s evidence <i class="fas fa-arrow-down"></i></a>
+      </div>
+      <!-- 18 Dec 2026: phone only - two tiles under the 5: the video (or "coming soon") and Joe's evidence -->
+      <div class="m5-tiles gd" id="m5tiles">
+        <a class="m5t-v" id="m5tv" href="#cb-switch" aria-label="Video"><img id="m5tvimg" src="img/card-m5-01.jpg" alt=""><span class="m5t-pl"><i class="fas fa-play"></i></span><span class="m5t-soon">Video coming soon</span></a>
+        <a class="m5t-e" id="m5te" href="#cb-switch"><span class="m5t-k">Joe&rsquo;s evidence</span><span class="m5t-b" id="m5tb">Reads the danger early and defends his box</span><span class="m5t-go"><i class="fas fa-arrow-down"></i>Stats &amp; reports</span></a>
       </div>
     </div>
     <div class="h5-key fi">
@@ -1090,6 +1116,8 @@ document.querySelectorAll('.cb-tab').forEach(btn => {
   var segs = Array.prototype.slice.call(five.querySelectorAll('.m5seg'));
   var keys = Array.prototype.slice.call(document.querySelectorAll('.h5-key .ki'));
   var card = document.getElementById('m5card'), goBtn = document.getElementById('m5go');
+  var tiles = document.getElementById('m5tiles'), tv = document.getElementById('m5tv'), te = document.getElementById('m5te');
+  var BLURB = ['Reads the danger early and defends his box', 'Wins it when it\u2019s a contest, on the ground and in the air', 'Calm and secure on the ball, even when pressed', 'Passes that take players out of the game', 'Carries it out of defence and into midfield'];
   var phone = window.matchMedia('(max-width: 560px)');
   var cur = 0;
   function sel(k) {
@@ -1102,6 +1130,11 @@ document.querySelectorAll('.cb-tab').forEach(btn => {
     document.getElementById('m5ct').textContent = s.t;
     document.getElementById('m5cs').textContent = s.s;
     document.getElementById('m5cd').textContent = s.d;
+    var slot = document.getElementById('vid-m5-0' + (k + 1));
+    tiles.className = 'm5-tiles g' + s.g + (slot ? ' has-vid' : '');
+    document.getElementById('m5tvimg').src = 'img/card-m5-0' + (k + 1) + '.jpg';
+    tv.setAttribute('aria-label', slot ? 'Play video: ' + s.t : s.t + ': video coming soon');
+    document.getElementById('m5tb').textContent = BLURB[k];
   }
   function go(k) {
     activateTab(String(k + 1));
@@ -1113,7 +1146,7 @@ document.querySelectorAll('.cb-tab').forEach(btn => {
     e.addEventListener('focus', function () { sel(k); });
     e.addEventListener('click', function () { sel(k); if (!phone.matches) { go(k); return; }
       /* 8 Dec 2026: as on the homepage 8, if the card is below the bottom of the screen, scroll just far enough to bring it into view */
-      var r = card.getBoundingClientRect(), gap = 16;
+      var r = tiles.getBoundingClientRect(), gap = 16;
       /* 18 Dec 2026: but never so far that the top of the 5 goes under the navbar */
       var nav = document.querySelector('.nav'), navH = nav ? nav.getBoundingClientRect().height : 0;
       var by = Math.min(r.bottom - window.innerHeight + gap, five.getBoundingClientRect().top - navH - 8);
@@ -1127,6 +1160,15 @@ document.querySelectorAll('.cb-tab').forEach(btn => {
     e.addEventListener('click', function (ev) { ev.preventDefault(); sel(k); go(k); });
   });
   goBtn.addEventListener('click', function (ev) { ev.preventDefault(); go(cur); });
+  /* the video tile plays the section's video straight away (or, until it is on the page, goes to the evidence); the evidence tile goes to the evidence */
+  te.addEventListener('click', function (ev) { ev.preventDefault(); go(cur); });
+  tv.addEventListener('click', function (ev) {
+    ev.preventDefault();
+    var slot = document.getElementById('vid-m5-0' + (cur + 1));
+    if (!slot) { go(cur); return; }
+    activateTab(String(cur + 1)); slot.click();
+    slot.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
   /* 17 Dec 2026: on desktop, moving the mouse off a part of the 5 (or a row in the key) clears the highlight, so it doesn't stay lit */
   function clearSel() { if (phone.matches) return; segs.forEach(function (e) { e.classList.remove('on'); }); keys.forEach(function (e) { e.classList.remove('on'); }); five.setAttribute('class', ''); }
   segs.concat(keys).forEach(function (e) { e.addEventListener('mouseleave', clearSel); e.addEventListener('blur', clearSel); });
