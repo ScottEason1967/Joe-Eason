@@ -600,28 +600,31 @@
       .m5t-go i { width: 26px; height: 26px; border-radius: 50%; background: #003087; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; }
     }
   
-    /* 18 Dec 2026: phone - two tiles under the title (as the homepage): the highlights film and the 3x numbers; the tiles under the 5 only appear once a part is tapped */
-    .m5-films { display: none; }
+    /* 19 Dec 2026: two film tiles under the title on computer and phone - senior highlights (coming soon) and youth highlights - each with a caption; the tiles under the 5 on phones only appear once a part is tapped */
+    .m5-films { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 2px 0 16px; }
+    .m5-film-w { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .m5-film { position: relative; display: block; border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 9; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    .m5f-hl { background: #000; box-shadow: 0 0 0 2px #2FA866, 0 8px 22px rgba(0,10,30,.35); }
+    .m5f-hl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+    .m5f-hl::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4,20,52,.9) 0%, rgba(4,20,52,.55) 55%, rgba(4,20,52,.1) 100%); }
+    .m5f-tx { position: absolute; z-index: 2; left: 10px; top: 9px; display: flex; flex-direction: column; gap: 2px; }
+    .m5f-k { font: 700 9px/1.2 var(--font-display); letter-spacing: 1.5px; text-transform: uppercase; color: #9fe0bb; }
+    .m5f-t { font: 700 16px/1 var(--font-display); text-transform: uppercase; color: #fff; }
+    .m5f-hl .m5t-soon { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; background: rgba(6,18,44,.85); color: #fff; font: 700 9px/1 var(--font-display); letter-spacing: 1.2px; text-transform: uppercase; padding: 5px 0; text-align: center; }
+    .m5f-yt { background: #000; box-shadow: 0 0 0 2px #9B7BFF, 0 8px 22px rgba(0,10,30,.35); }
+    .m5f-yt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+    .m5f-yt:hover img { transform: scale(1.04); }
+    .m5f-pl { position: absolute; z-index: 2; right: 8px; bottom: 8px; width: 32px; height: 32px; border-radius: 50%; background: rgba(0,48,135,.95); border: 2px solid #fff; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; }
+    .m5f-pl i { margin-left: 2px; }
+    .m5f-cap { font: 700 10.5px/1.2 var(--font-display); letter-spacing: 1.4px; text-transform: uppercase; color: rgba(255,255,255,.85); }
+    @media (min-width: 561px) { .h5-photo { display: none; } }  /* on a computer the two film tiles take the photo's place */
     @media (max-width: 560px) {
-      .m5-films { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; order: 3; align-self: stretch; }
-      .m5-film { position: relative; display: block; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; text-decoration: none; -webkit-tap-highlight-color: transparent; }
-      .m5f-hl { background: #000; box-shadow: 0 0 0 2px #2FA866, 0 8px 22px rgba(0,10,30,.35); }
-      .m5f-hl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
-      .m5f-hl::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4,20,52,.9) 0%, rgba(4,20,52,.55) 55%, rgba(4,20,52,.1) 100%); }
-      .m5f-tx { position: absolute; z-index: 2; left: 10px; top: 9px; display: flex; flex-direction: column; gap: 2px; }
-      .m5f-k { font: 700 9px/1.2 var(--font-display); letter-spacing: 1.5px; text-transform: uppercase; color: #9fe0bb; }
-      .m5f-t { font: 700 17px/1 var(--font-display); text-transform: uppercase; color: #fff; }
-      .m5f-hl .m5t-soon { z-index: 2; font-size: 9px; letter-spacing: 1.2px; padding: 5px 0; }
-      .m5f-num { background: linear-gradient(135deg, #0e2a5e, #0b2350); box-shadow: 0 0 0 2px #9B7BFF, 0 8px 22px rgba(0,10,30,.35); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1px; }
-      .m5f-num .m5f-k { color: #9db4d6; }
-      .m5f-big { font: 700 36px/0.95 var(--font-display); color: #FFB91D; }
-      .m5f-s { font: 700 10px/1.2 var(--font-display); letter-spacing: 1.2px; text-transform: uppercase; color: #fff; }
-      .m5f-go { font: 700 9px/1.2 var(--font-display); letter-spacing: 1.4px; text-transform: uppercase; color: #FFB91D; margin-top: 2px; }
-      .h5-centre .m5-five { order: 4; width: min(100%, 350px, calc((100vh - 275px) * 0.625)); width: min(100%, 350px, calc((100svh - 275px) * 0.625)); }  /* the whole 5 on screen under the tiles */
+      .m5-films { order: 3; align-self: stretch; gap: 10px; margin: 0; }
+      .h5-centre .m5-five { order: 4; width: min(100%, 350px, calc((100vh - 292px) * 0.625)); width: min(100%, 350px, calc((100svh - 292px) * 0.625)); }  /* the whole 5 on screen under the tiles */
       .m5-tiles { order: 5; } .m5-tiles:not(.shown) { display: none; }
       .h5-sub { order: 6; } .h5-extra { order: 7; } .h5-photo { order: 8; }
     }
-  
+
     /* 18 Dec 2026: 03's three word tiles - always three across, in the bridge's green-to-purple, each with an icon */
     .kb-stats { grid-template-columns: repeat(3, 1fr); }
     .kb-stats .case-stat { position: relative; display: flex; flex-direction: column; align-items: center; padding: 14px 8px 12px; background: linear-gradient(160deg, rgba(47,168,102,0.08), rgba(155,123,255,0.10)); border: 1px solid rgba(110,120,200,0.22); border-top: 0; overflow: hidden; }
@@ -707,10 +710,10 @@
       <div class="h5-rule"></div>
       <div class="h5-eyebrow">Also profiled at Centre-Back</div>
       <h1>The Modern Centre-Back</h1>
-      <!-- 18 Dec 2026: phone only - two tiles under the title, as on the homepage: the centre-back highlights film (coming soon) and the 3x numbers -->
+      <!-- 19 Dec 2026: two film tiles under the title (computer and phone): senior highlights (coming soon) and youth highlights (plays the video in Match experience) -->
       <div class="m5-films">
-        <div class="m5-film m5f-hl" aria-label="Centre-back highlights film: coming soon"><img src="img/photo-cb-intro.jpg" alt=""><span class="m5f-tx"><span class="m5f-k">Highlights film</span><span class="m5f-t">Joe at<br>centre-back</span></span><span class="m5t-soon">Coming soon</span></div>
-        <a class="m5-film m5f-num" id="m5fnum" href="#m5pop" aria-label="3 times fewer goals conceded with Joe on the pitch. See the numbers"><span class="m5f-k">With Joe</span><span class="m5f-big">3&times;</span><span class="m5f-s">fewer goals conceded</span><span class="m5f-go">See the numbers &rsaquo;</span></a>
+        <div class="m5-film-w"><div class="m5-film m5f-hl" aria-label="Senior highlights film: coming soon"><img src="img/photo-cb-intro.jpg" alt=""><span class="m5f-tx"><span class="m5f-k">Highlights film</span><span class="m5f-t">Senior<br>men&rsquo;s</span></span><span class="m5t-soon">Coming soon</span></div><span class="m5f-cap">Senior highlights</span></div>
+        <div class="m5-film-w"><a class="m5-film m5f-yt" id="m5fyt" href="https://www.youtube.com/watch?v=bcwONdCJyrU" target="_blank" rel="noopener" aria-label="Play the youth centre-back highlights"><img src="img/thumb-cb-youth.jpg" alt=""><span class="m5f-pl"><i class="fas fa-play"></i></span></a><span class="m5f-cap">Youth highlights</span></div>
       </div>
       <div class="h5-photo"><img src="img/photo-cb-intro.jpg" alt="Joe Eason in Ashington AFC colours during a senior match"></div>
       <p class="h5-sub">Central midfield is Joe's primary position — the analysis on <a href="central-midfielder.html" style="color:var(--amber); text-decoration: underline;">The Complete 8</a> is built around it. He is also profiled at centre-back, with 17 games there across five clubs (five of them in senior men&rsquo;s football) and current EFL interest in the role.</p>
@@ -1272,7 +1275,12 @@ document.querySelectorAll('.cb-tab').forEach(btn => {
   function popOpen() { pop.classList.add('open'); pop.setAttribute('aria-hidden', 'false'); document.getElementById('m5popClose').focus(); }
   function popClose() { pop.classList.remove('open'); pop.setAttribute('aria-hidden', 'true'); }
   core.addEventListener('click', popOpen);
-  document.getElementById('m5fnum').addEventListener('click', function (ev) { ev.preventDefault(); popOpen(); });  /* 18 Dec 2026: the 3x tile at the top on phones */
+  /* 19 Dec 2026: the youth highlights tile at the top plays the video in the Match experience section */
+  document.getElementById('m5fyt').addEventListener('click', function (ev) {
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+    ev.preventDefault(); var v = document.getElementById('vid-cb-youth'); if (!v) return;
+    v.click(); v.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
   core.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); popOpen(); } });
   document.getElementById('m5popClose').addEventListener('click', popClose);
   pop.addEventListener('click', function (ev) { if (ev.target === pop) popClose(); });
