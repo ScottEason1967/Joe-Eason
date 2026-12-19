@@ -215,6 +215,14 @@
       .pl-full { aspect-ratio: 16 / 9; }
       .panel { padding: 24px 22px; }
     }
+  
+    /* 19 Dec 2026: playlist cards show the playlist's own YouTube thumbnail (the title is on the picture), with the count and Play over the photo side */
+    .pl-img { aspect-ratio: 16 / 9; background: #0b2350; }
+    .pl-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pl-img .pl-count { position: absolute; right: 12px; bottom: 12px; margin: 0; z-index: 2; }
+    .pl-img .pl-play { right: auto; left: 79%; transform: translate(-50%, -50%); }
+    .pl-img:hover .pl-play { transform: translate(-50%, -50%) scale(1.08); }
+    .pl-card.playing img, .pl-card.playing .pl-count { display: none; }
   </style>
 </head>
 <body>
@@ -281,8 +289,7 @@
     <h2>2024/25 Senior Men's Highlights</h2>
     <p class="panel-sub">Headline reel from the 2024/25 season at senior men's level.</p>
     <a href="https://www.youtube.com/watch?v=6bnzzGiVr_A" target="_blank" rel="noopener" class="hero-video" data-vid="6bnzzGiVr_A">
-      <img src="img/poster-highlights-2024-25.jpg" alt="2024/25 Senior Men's Highlights">
-      <span class="hv-tag">2024/25</span>
+      <img src="img/thumb-senior-2024-25.jpg" alt="2024/25 Senior Men's Highlights">
       <div class="hv-play"><i class="fas fa-play"></i></div>
     </a>
   </div>
@@ -291,43 +298,38 @@
   <div class="panel fi">
     <div class="panel-eyebrow">Full Matches</div>
     <h2>Full Games & Associated Highlights</h2>
-    <p class="panel-sub">Complete match footage for scouts who want to see the 90 minutes, not just the cut. Six matches with highlight reels alongside.</p>
-    <div class="pl-card pl-full" data-playlist="PL0mkj0MPRllEr6vS7pYpyQbaYPZBIUxg9">
-      <div class="pl-strip"></div>
-      <div class="pl-overlay"></div>
-      <div class="pl-content">
-        <span class="pl-count"><i class="fas fa-list"></i> 6 Matches</span>
-        <h3>Full Games & Associated Highlights</h3>
-        <p>Full-match recordings paired with their highlight reels. Senior men's football, multiple opponents and clubs.</p>
-      </div>
+    <p class="panel-sub">Complete match footage for scouts who want to see the 90 minutes, not just the cut. Three full matches, each with its highlight reel alongside.</p>
+    <div class="pl-card pl-img" data-playlist="PL0mkj0MPRllEr6vS7pYpyQbaYPZBIUxg9">
+      <img src="img/pl-full-games.jpg" alt="Full Games &amp; Associated Highlights">
+      <span class="pl-count"><i class="fas fa-list"></i> 6 Videos</span>
       <div class="pl-play"><i class="fas fa-play"></i></div>
     </div>
   </div>
 
-  <!-- ACADEMY HIGHLIGHTS — 2 seasons side by side -->
+  <!-- HIGHLIGHT REELS BY SEASON — four seasons, newest first (19 Dec 2026) -->
   <div class="panel fi">
-    <div class="panel-eyebrow">Academy Football</div>
+    <div class="panel-eyebrow">By Season</div>
     <h2>Highlight Reels by Season</h2>
-    <p class="panel-sub">Season-by-season reels from Gateshead Academy and Scarborough Athletic U19s.</p>
+    <p class="panel-sub">Season-by-season reels, from U15 and U16 football in 2023/24 through to senior men&rsquo;s football.</p>
     <div class="pl-grid">
-      <div class="pl-card" data-playlist="PL0mkj0MPRllHnvtGAALJX1e6eOC5hmXxu">
-        <div class="pl-strip"></div>
-        <div class="pl-overlay"></div>
-        <div class="pl-content">
-          <span class="pl-count"><i class="fas fa-list"></i> 6 Reels</span>
-          <h3>2024/25 Highlight Reels</h3>
-          <p>Gateshead U17, Scarborough U19, Grangetown.</p>
-        </div>
+      <div class="pl-card pl-img" data-playlist="PLf5_OIOM1Pyw">
+        <img src="img/pl-reels-2026-27.jpg" alt="Highlight Reels 2026/27">
+        <span class="pl-count"><i class="fas fa-list"></i> 2 Videos</span>
         <div class="pl-play"><i class="fas fa-play"></i></div>
       </div>
-      <div class="pl-card" data-playlist="PL0mkj0MPRllEUsskR_lgYAZBrqQHw61i4">
-        <div class="pl-strip"></div>
-        <div class="pl-overlay"></div>
-        <div class="pl-content">
-          <span class="pl-count"><i class="fas fa-list"></i> 8 Reels</span>
-          <h3>2023/24 Highlight Reels</h3>
-          <p>Various parts of the game from U15 &amp; U16 football.</p>
-        </div>
+      <div class="pl-card pl-img" data-playlist="PL0mkj0MPRllFpIp8C5Fr4wb3OXkrfrBua">
+        <img src="img/pl-reels-2025-26.jpg" alt="Highlight Reels 2025/26">
+        <span class="pl-count"><i class="fas fa-list"></i> 21 Videos</span>
+        <div class="pl-play"><i class="fas fa-play"></i></div>
+      </div>
+      <div class="pl-card pl-img" data-playlist="PL0mkj0MPRllHnvtGAALJX1e6eOC5hmXxu">
+        <img src="img/pl-reels-2024-25.jpg" alt="Highlight Reels 2024/25">
+        <span class="pl-count"><i class="fas fa-list"></i> 11 Videos</span>
+        <div class="pl-play"><i class="fas fa-play"></i></div>
+      </div>
+      <div class="pl-card pl-img" data-playlist="PL0mkj0MPRllEUsskR_lgYAZBrqQHw61i4">
+        <img src="img/pl-reels-2023-24.jpg" alt="Highlight Reels 2023/24">
+        <span class="pl-count"><i class="fas fa-list"></i> 11 Videos</span>
         <div class="pl-play"><i class="fas fa-play"></i></div>
       </div>
     </div>

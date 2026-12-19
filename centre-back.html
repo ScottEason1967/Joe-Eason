@@ -653,6 +653,29 @@
     .cb-panel.g5d { --qc: #2FA866; --qs: #2FA866; --qd: #1f7a45; }
     .cb-panel.g5h { --qc: linear-gradient(180deg, #2FA866, #9B7BFF); --qs: #6f8fd0; --qd: #4a5bb0; }
     .cb-panel.g5b { --qc: #9B7BFF; --qs: #9B7BFF; --qd: #6a4fd6; }
+  
+    /* 19 Dec 2026: match experience - youth video, and the clubs grouped youth / senior men's so the split is clear (and the tiles sit evenly) */
+    .cb-exp-split { align-items: stretch; }
+    .cb-exp-photo img { height: 100%; object-fit: cover; object-position: 50% 20%; }
+    .cb-exp-video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; margin: 0 0 20px; box-shadow: 0 6px 18px rgba(0,32,64,0.18); }
+    .cb-exp-video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+    .cb-exp-video:hover img { transform: scale(1.03); }
+    .cb-exp-video .vid-label { left: auto; bottom: auto; right: 10px; top: 10px; }  /* top right, so it doesn't cover the name on the thumbnail */
+    .cb-exp-groups { display: grid; grid-template-columns: 2fr 3fr; gap: 16px; }
+    .cb-exp-gh { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 2px solid var(--border-lt); }
+    .cb-exp-gh .gn { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--blue-deep); line-height: 1; }
+    .cb-exp-gh .gt { font-size: 10.5px; font-weight: 800; color: var(--text-sec); text-transform: uppercase; letter-spacing: 1px; }
+    .cb-exp-row.two { grid-template-columns: repeat(2, 1fr) !important; } .cb-exp-row.three { grid-template-columns: repeat(3, 1fr) !important; }
+    .cb-exp-row.two, .cb-exp-row.three { gap: 8px; }
+    .cb-exp-row .cb-exp-tile { padding: 12px 6px; }
+    .cb-exp-total .t span { display: block; margin-top: 3px; font-size: 10.5px; color: var(--text-muted); letter-spacing: 0.8px; }
+    @media (max-width: 900px) {
+      .cb-exp-photo img { height: auto; }
+      .cb-exp-groups { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .cb-exp-tile .club { font-size: 0.74rem; } .cb-exp-tile .crest { width: 38px; height: 38px; }
+    }
   </style>
 </head>
 <body>
@@ -690,9 +713,9 @@
         <a class="m5-film m5f-num" id="m5fnum" href="#m5pop" aria-label="3 times fewer goals conceded with Joe on the pitch. See the numbers"><span class="m5f-k">With Joe</span><span class="m5f-big">3&times;</span><span class="m5f-s">fewer goals conceded</span><span class="m5f-go">See the numbers &rsaquo;</span></a>
       </div>
       <div class="h5-photo"><img src="img/photo-cb-intro.jpg" alt="Joe Eason in Ashington AFC colours during a senior match"></div>
-      <p class="h5-sub">Central midfield is Joe's primary position — the analysis on <a href="central-midfielder.html" style="color:var(--amber); text-decoration: underline;">The Complete 8</a> is built around it. He is also profiled at centre-back, with 17 senior games across five clubs and current EFL interest in the role.</p>
+      <p class="h5-sub">Central midfield is Joe's primary position — the analysis on <a href="central-midfielder.html" style="color:var(--amber); text-decoration: underline;">The Complete 8</a> is built around it. He is also profiled at centre-back, with 17 games there across five clubs (five of them in senior men&rsquo;s football) and current EFL interest in the role.</p>
       <p class="h5-extra">The modern centre-back is not the same job it was ten years ago. Height and heart are the starting point, not the finish. Recruiters now look for <strong>five things at the same time</strong>: defending the space, winning the duel, keeping the ball and playing out from the back, breaking lines with a pass, and driving out with the ball.</p>
-      <p class="h5-extra">At 6'2" with the athletic and technical profile evidenced across this site, Joe has the full modern CB profile. He has played <strong>17 senior games at centre-back</strong> across five clubs — Scarborough Athletic U19s, Gateshead Academy, Billingham Town, Marske United and Northallerton Town — spanning academy football through Step 5, and is currently being profiled by EFL clubs for the position.</p>
+      <p class="h5-extra">At 6'2" with the athletic and technical profile evidenced across this site, Joe has the full modern CB profile. He has played <strong>17 games at centre-back</strong> across five clubs (<strong>5 in senior men&rsquo;s football</strong>, 12 at youth level) — Scarborough Athletic U19s, Gateshead Academy, Billingham Town, Marske United and Northallerton Town — spanning academy football through Step 5, and is currently being profiled by EFL clubs for the position.</p>
     </div>
     <div class="h5-centre fi">
       <div class="m5-five"><svg id="m5five" viewBox="120 0 600 960" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Modern 5"><defs><pattern id="m5ph0" patternUnits="userSpaceOnUse" x="172.4" y="-17.0" width="457.6" height="302.5"><image href="img/m5-04.jpg" width="457.6" height="302.5" preserveAspectRatio="none"/></pattern><clipPath id="m5rg0"><polygon points="129.2,-16.5 900.0,-20.0 900.0,172.0 318.7,173.0"/></clipPath><pattern id="m5ph1" patternUnits="userSpaceOnUse" x="19.2" y="50.0" width="512.9" height="431.6"><image href="img/m5-05.jpg" width="512.9" height="431.6" preserveAspectRatio="none"/></pattern><clipPath id="m5rg1"><polygon points="123.5,-10.8 308.8,174.5 312.0,172.0 313.6,296.8 175.2,495.3 60.0,495.3 60.0,-20.0"/></clipPath><pattern id="m5ph2" patternUnits="userSpaceOnUse" x="212.1" y="280.5" width="411.6" height="548.8"><image href="img/m5-01.jpg" width="411.6" height="548.8" preserveAspectRatio="none"/></pattern><clipPath id="m5rg2"><polygon points="181.8,499.9 341.9,270.2 341.9,200.0 900.0,200.0 826.4,278.4 367.7,599.6"/></clipPath><pattern id="m5ph3" patternUnits="userSpaceOnUse" x="354.4" y="422.7" width="475.4" height="418.0"><image href="img/m5-02.jpg" width="475.4" height="418.0" preserveAspectRatio="none"/></pattern><clipPath id="m5rg3"><polygon points="372.3,606.1 831.0,284.9 984.7,683.8 733.0,1029.3 373.1,600.3"/></clipPath><pattern id="m5ph4" patternUnits="userSpaceOnUse" x="149.8" y="642.6" width="421.2" height="790.2"><image href="img/m5-03.jpg" width="421.2" height="790.2" preserveAspectRatio="none"/></pattern><clipPath id="m5rg4"><polygon points="366.9,605.4 726.9,1034.4 343.0,1222.3 -161.4,922.2 366.9,605.4"/></clipPath>
@@ -1067,7 +1090,7 @@
     </div>
   </div>
 
-  <!-- MATCH EXPERIENCE -->
+  <!-- MATCH EXPERIENCE (19 Dec 2026: split into youth and senior men's games, with the youth centre-back highlights video) -->
   <div class="cb-experience fi">
     <div class="cb-exp-split">
       <div class="cb-exp-photo">
@@ -1075,17 +1098,32 @@
       </div>
       <div class="cb-exp-content">
         <h2>Match experience at Centre-Back</h2>
-        <p class="lead">Seventeen senior games at centre-back across five clubs, spanning academy football through Step 5. Consistent selection across multiple coaches independently seeing the CB profile.</p>
-        <div class="cb-exp-row">
-          <div class="cb-exp-tile"><img class="crest" src="img/crest-scarborough.png" alt=""><div class="club">Scarborough Athletic U19s</div><div class="level">Academy</div></div>
-          <div class="cb-exp-tile"><img class="crest" src="img/crest-gateshead.png" alt=""><div class="club">Gateshead Academy</div><div class="level">Academy</div></div>
-          <div class="cb-exp-tile"><img class="crest" src="img/crest-billingham.png" alt=""><div class="club">Billingham Town FC</div><div class="level">Step 6</div></div>
-          <div class="cb-exp-tile"><img class="crest" src="img/crest-marske.png" alt=""><div class="club">Marske United FC</div><div class="level">Step 5</div></div>
-          <div class="cb-exp-tile"><img class="crest" src="img/crest-northallerton.png" alt=""><div class="club">Northallerton Town</div><div class="level">Step 5</div></div>
+        <p class="lead">Seventeen games at centre-back across five clubs: <strong>five in senior men&rsquo;s football</strong> and twelve at youth level, spanning academy football through Step 5. Consistent selection across multiple coaches independently seeing the CB profile.</p>
+        <a href="https://www.youtube.com/watch?v=bcwONdCJyrU" target="_blank" rel="noopener" class="skill-video cb-exp-video" data-vid="bcwONdCJyrU" id="vid-cb-youth">
+          <img src="img/thumb-cb-youth.jpg" alt="Joe Eason at centre-back: youth football highlights">
+          <div class="play-btn"><i class="fas fa-play"></i></div>
+          <div class="vid-label"><i class="fas fa-play" style="font-size:8px;margin-right:4px;"></i> Youth football highlights</div>
+        </a>
+        <div class="cb-exp-groups">
+          <div class="cb-exp-group">
+            <div class="cb-exp-gh"><span class="gn">12</span><span class="gt">Youth games</span></div>
+            <div class="cb-exp-row two">
+              <div class="cb-exp-tile"><img class="crest" src="img/crest-scarborough.png" alt=""><div class="club">Scarborough Athletic U19s</div><div class="level">Academy</div></div>
+              <div class="cb-exp-tile"><img class="crest" src="img/crest-gateshead.png" alt=""><div class="club">Gateshead Academy</div><div class="level">Academy</div></div>
+            </div>
+          </div>
+          <div class="cb-exp-group">
+            <div class="cb-exp-gh"><span class="gn">5</span><span class="gt">Senior men&rsquo;s games</span></div>
+            <div class="cb-exp-row three">
+              <div class="cb-exp-tile"><img class="crest" src="img/crest-billingham.png" alt=""><div class="club">Billingham Town FC</div><div class="level">Step 6</div></div>
+              <div class="cb-exp-tile"><img class="crest" src="img/crest-marske.png" alt=""><div class="club">Marske United FC</div><div class="level">Step 5</div></div>
+              <div class="cb-exp-tile"><img class="crest" src="img/crest-northallerton.png" alt=""><div class="club">Northallerton Town</div><div class="level">Step 5</div></div>
+            </div>
+          </div>
         </div>
         <div class="cb-exp-total">
           <div class="n">17</div>
-          <div class="t">Senior Games<br>at Centre-Back</div>
+          <div class="t">Games at Centre-Back<br><span>5 senior men&rsquo;s &middot; 12 youth</span></div>
         </div>
       </div>
     </div>
