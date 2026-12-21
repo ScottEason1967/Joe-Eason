@@ -611,6 +611,7 @@
     .m5f-k { font: 700 9px/1.2 var(--font-display); letter-spacing: 1.5px; text-transform: uppercase; color: #9fe0bb; }
     .m5f-t { font: 700 16px/1 var(--font-display); text-transform: uppercase; color: #fff; }
     .m5f-hl .m5t-soon { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; background: rgba(6,18,44,.85); color: #fff; font: 700 9px/1 var(--font-display); letter-spacing: 1.2px; text-transform: uppercase; padding: 5px 0; text-align: center; }
+    .m5f-sn { background: #000; box-shadow: 0 0 0 2px #2FA866, 0 8px 22px rgba(0,10,30,.35); } .m5f-sn img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; } .m5f-sn:hover img { transform: scale(1.04); }  /* 21 Dec 2026: the senior highlights film is live */
     .m5f-yt { background: #000; box-shadow: 0 0 0 2px #9B7BFF, 0 8px 22px rgba(0,10,30,.35); }
     .m5f-yt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
     .m5f-yt:hover img { transform: scale(1.04); }
@@ -679,6 +680,86 @@
     @media (max-width: 560px) {
       .cb-exp-tile .club { font-size: 0.74rem; } .cb-exp-tile .crest { width: 38px; height: 38px; }
     }
+  
+    /* 21 Dec 2026: pop-up player for the senior highlights film (same as the homepage) */
+    .vmodal {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(0, 16, 38, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center; justify-content: center;
+      padding: 4vh 3vw;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    .vmodal.open { display: flex; opacity: 1; }
+    .vmodal-frame {
+      position: relative;
+      width: 100%; max-width: 1080px;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06);
+      transform: scale(0.92);
+      transition: transform 0.26s cubic-bezier(0.2, 0.7, 0.25, 1.1);
+    }
+    .vmodal.open .vmodal-frame { transform: scale(1); }
+    .vmodal-frame iframe {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+    .vmodal-close {
+      position: absolute;
+      top: -14px; right: -14px;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--amber);
+      color: var(--blue-deep);
+      border: none; cursor: pointer;
+      font-size: 18px; font-weight: 800;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.15s ease, background 0.15s ease;
+      z-index: 2;
+    }
+    .vmodal-close:hover { transform: scale(1.08); background: #fff; }
+    .vmodal-caption {
+      position: absolute;
+      bottom: -38px; left: 0; right: 0;
+      text-align: center;
+      font-size: 12px; font-weight: 700;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 0.6px; text-transform: uppercase;
+    }
+    .vmodal-fallback {
+      position: absolute;
+      bottom: -38px; left: 0; right: 0;
+      text-align: center;
+    }
+    .vmodal-fallback a {
+      display: inline-block;
+      padding: 6px 14px; border-radius: 8px;
+      background: var(--amber); color: var(--blue-deep);
+      font-size: 11px; font-weight: 800;
+      letter-spacing: 0.6px; text-transform: uppercase;
+      text-decoration: none;
+    }
+    .vmodal-fallback a:hover { background: #fff; }
+    /* Film + close button + (highlights film only) a button through to the full analysis.
+       The close button sits outside the film's rounded frame so it is never clipped. */
+    .vmodal-box { position: relative; width: 100%; max-width: 1080px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .vmodal.has-more .vmodal-box { max-width: min(1080px, calc((92vh - 64px) * 16 / 9)); }
+    .vmodal-more { display: inline-flex; align-items: center; gap: 9px; padding: 12px 22px; border-radius: 10px; background: var(--amber); color: var(--blue-deep); font-size: 13px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; text-decoration: none; box-shadow: 0 8px 22px rgba(0,0,0,0.35); transition: transform 0.15s ease, background 0.15s ease; }
+    .vmodal-more:hover { background: #fff; transform: translateY(-2px); }
+    .vmodal-more[hidden] { display: none; }
+    body.modal-open { overflow: hidden; }
+    @media (max-width: 600px) {
+      .vmodal { padding: 0 12px; }
+      .vmodal-close { top: -50px; right: 0; }
+      .vmodal-caption, .vmodal-fallback { bottom: -34px; font-size: 11px; }
+    }
   </style>
 </head>
 <body>
@@ -712,13 +793,13 @@
       <h1>The Modern Centre-Back</h1>
       <!-- 19 Dec 2026: two film tiles under the title (computer and phone): senior highlights (coming soon) and youth highlights (plays the video in Match experience) -->
       <div class="m5-films">
-        <div class="m5-film-w"><div class="m5-film m5f-hl" aria-label="Senior highlights film: coming soon"><img src="img/photo-cb-intro.jpg" alt=""><span class="m5f-tx"><span class="m5f-k">Highlights film</span><span class="m5f-t">Senior<br>men&rsquo;s</span></span><span class="m5t-soon">Coming soon</span></div><span class="m5f-cap">Senior highlights</span></div>
+        <div class="m5-film-w"><a class="m5-film m5f-sn" id="m5fsn" href="https://www.youtube.com/watch?v=7ugqMs8TUfw" target="_blank" rel="noopener" aria-label="Play the Modern 5 senior highlights film"><img src="img/thumb-m5-highlights-film.jpg" alt=""><span class="m5f-pl"><i class="fas fa-play"></i></span></a><span class="m5f-cap">Senior highlights</span></div>
         <div class="m5-film-w"><a class="m5-film m5f-yt" id="m5fyt" href="https://www.youtube.com/watch?v=bcwONdCJyrU" target="_blank" rel="noopener" aria-label="Play the youth centre-back highlights"><img src="img/thumb-cb-youth.jpg" alt=""><span class="m5f-pl"><i class="fas fa-play"></i></span></a><span class="m5f-cap">Youth highlights</span></div>
       </div>
       <div class="h5-photo"><img src="img/photo-cb-intro.jpg" alt="Joe Eason in Ashington AFC colours during a senior match"></div>
-      <p class="h5-sub">Central midfield is Joe's primary position — the analysis on <a href="central-midfielder.html" style="color:var(--amber); text-decoration: underline;">The Complete 8</a> is built around it. He is also profiled at centre-back, with 17 games there across five clubs (five of them in senior men&rsquo;s football) and current EFL interest in the role.</p>
+      <p class="h5-sub">Central midfield is Joe's primary position — the analysis on <a href="central-midfielder.html" style="color:var(--amber); text-decoration: underline;">The Complete 8</a> is built around it. He is also profiled at centre-back, with 18 games there across five clubs (six of them in senior men&rsquo;s football) and current EFL interest in the role.</p>
       <p class="h5-extra">The modern centre-back is not the same job it was ten years ago. Height and heart are the starting point, not the finish. Recruiters now look for <strong>five things at the same time</strong>: defending the space, winning the duel, keeping the ball and playing out from the back, breaking lines with a pass, and driving out with the ball.</p>
-      <p class="h5-extra">At 6'2" with the athletic and technical profile evidenced across this site, Joe has the full modern CB profile. He has played <strong>17 games at centre-back</strong> across five clubs (<strong>5 in senior men&rsquo;s football</strong>, 12 at youth level) — Scarborough Athletic U19s, Gateshead Academy, Billingham Town, Marske United and Northallerton Town — spanning academy football through Step 5, and is currently being profiled by EFL clubs for the position.</p>
+      <p class="h5-extra">At 6'2" with the athletic and technical profile evidenced across this site, Joe has the full modern CB profile. He has played <strong>18 games at centre-back</strong> across five clubs (<strong>6 in senior men&rsquo;s football</strong>, 12 at youth level) — Scarborough Athletic U19s, Gateshead Academy, Billingham Town, Marske United and Northallerton Town — spanning academy football through Step 5, and is currently being profiled by EFL clubs for the position.</p>
     </div>
     <div class="h5-centre fi">
       <div class="m5-five"><svg id="m5five" viewBox="120 0 600 960" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Modern 5"><defs><pattern id="m5ph0" patternUnits="userSpaceOnUse" x="172.4" y="-17.0" width="457.6" height="302.5"><image href="img/m5-04.jpg" width="457.6" height="302.5" preserveAspectRatio="none"/></pattern><clipPath id="m5rg0"><polygon points="129.2,-16.5 900.0,-20.0 900.0,172.0 318.7,173.0"/></clipPath><pattern id="m5ph1" patternUnits="userSpaceOnUse" x="19.2" y="50.0" width="512.9" height="431.6"><image href="img/m5-05.jpg" width="512.9" height="431.6" preserveAspectRatio="none"/></pattern><clipPath id="m5rg1"><polygon points="123.5,-10.8 308.8,174.5 312.0,172.0 313.6,296.8 175.2,495.3 60.0,495.3 60.0,-20.0"/></clipPath><pattern id="m5ph2" patternUnits="userSpaceOnUse" x="212.1" y="280.5" width="411.6" height="548.8"><image href="img/m5-01.jpg" width="411.6" height="548.8" preserveAspectRatio="none"/></pattern><clipPath id="m5rg2"><polygon points="181.8,499.9 341.9,270.2 341.9,200.0 900.0,200.0 826.4,278.4 367.7,599.6"/></clipPath><pattern id="m5ph3" patternUnits="userSpaceOnUse" x="354.4" y="422.7" width="475.4" height="418.0"><image href="img/m5-02.jpg" width="475.4" height="418.0" preserveAspectRatio="none"/></pattern><clipPath id="m5rg3"><polygon points="372.3,606.1 831.0,284.9 984.7,683.8 733.0,1029.3 373.1,600.3"/></clipPath><pattern id="m5ph4" patternUnits="userSpaceOnUse" x="149.8" y="642.6" width="421.2" height="790.2"><image href="img/m5-03.jpg" width="421.2" height="790.2" preserveAspectRatio="none"/></pattern><clipPath id="m5rg4"><polygon points="366.9,605.4 726.9,1034.4 343.0,1222.3 -161.4,922.2 366.9,605.4"/></clipPath>
@@ -998,7 +1079,7 @@
             </div>
           </div>
           <p class="case-lead">The modern CB is expected to <strong>take a line of players out of the game with one pass</strong>: into midfield, into the striker, or across the pitch to switch the play. A centre-back who can only pass sideways hands the problem to someone else.</p>
-          <a href="https://www.youtube.com/watch?v=hkwdXHxaff4" target="_blank" rel="noopener" class="skill-video" data-vid="hkwdXHxaff4" id="vid-m5-04">
+          <a href="https://www.youtube.com/watch?v=OpoFcc5Sia0" target="_blank" rel="noopener" class="skill-video" data-vid="OpoFcc5Sia0" id="vid-m5-04">
             <img src="img/card-m5-04.jpg" alt="Breaking Lines: Long Range &amp; Through the Lines">
             <div class="play-btn"><i class="fas fa-play"></i></div>
             <div class="vid-label"><i class="fas fa-play" style="font-size:8px;margin-right:4px;"></i> Watch Video</div>
@@ -1041,7 +1122,7 @@
             </div>
           </div>
           <p class="case-lead">When the press comes and the pass is not on, the modern CB <strong>steps past the first press with the ball at his feet and carries it into midfield</strong>, committing an opponent before he releases it.</p>
-          <a href="https://www.youtube.com/watch?v=xwAhR8zU5lM" target="_blank" rel="noopener" class="skill-video" data-vid="xwAhR8zU5lM" id="vid-m5-05">
+          <a href="https://www.youtube.com/watch?v=j_7WFC-_OK8" target="_blank" rel="noopener" class="skill-video" data-vid="j_7WFC-_OK8" id="vid-m5-05">
             <img src="img/card-m5-05.jpg" alt="Driving Out: Past His Man &amp; Into Space">
             <div class="play-btn"><i class="fas fa-play"></i></div>
             <div class="vid-label"><i class="fas fa-play" style="font-size:8px;margin-right:4px;"></i> Watch Video</div>
@@ -1093,7 +1174,7 @@
       </div>
       <div class="cb-exp-content">
         <h2>Match experience at Centre-Back</h2>
-        <p class="lead">Seventeen games at centre-back across five clubs: <strong>five in senior men&rsquo;s football</strong> and twelve at youth level, spanning academy football through Step 5. Consistent selection across multiple coaches independently seeing the CB profile.</p>
+        <p class="lead">Eighteen games at centre-back across five clubs: <strong>six in senior men&rsquo;s football</strong> and twelve at youth level, spanning academy football through Step 5. Consistent selection across multiple coaches independently seeing the CB profile.</p>
         <a href="https://www.youtube.com/watch?v=bcwONdCJyrU" target="_blank" rel="noopener" class="skill-video cb-exp-video" data-vid="bcwONdCJyrU" id="vid-cb-youth">
           <img src="img/thumb-cb-youth.jpg" alt="Joe Eason at centre-back: youth football highlights">
           <div class="play-btn"><i class="fas fa-play"></i></div>
@@ -1108,7 +1189,7 @@
             </div>
           </div>
           <div class="cb-exp-group">
-            <div class="cb-exp-gh"><span class="gn">5</span><span class="gt">Senior men&rsquo;s games</span></div>
+            <div class="cb-exp-gh"><span class="gn">6</span><span class="gt">Senior men&rsquo;s games</span></div>
             <div class="cb-exp-row three">
               <div class="cb-exp-tile"><img class="crest" src="img/crest-billingham.png" alt=""><div class="club">Billingham Town FC</div><div class="level">Step 6</div></div>
               <div class="cb-exp-tile"><img class="crest" src="img/crest-marske.png" alt=""><div class="club">Marske United FC</div><div class="level">Step 5</div></div>
@@ -1117,8 +1198,8 @@
           </div>
         </div>
         <div class="cb-exp-total">
-          <div class="n">17</div>
-          <div class="t">Games at Centre-Back<br><span>5 senior men&rsquo;s &middot; 12 youth</span></div>
+          <div class="n">18</div>
+          <div class="t">Games at Centre-Back<br><span>6 senior men&rsquo;s &middot; 12 youth</span></div>
         </div>
       </div>
     </div>
@@ -1291,6 +1372,34 @@ document.querySelectorAll('.cb-tab').forEach(btn => {
   /* 17 Dec 2026: nothing is lit when the page opens on a computer; phones still open on 01, as the homepage 8 does */
   /* 18 Dec 2026: phones now open with nothing lit too; the tiles under the 5 appear once a part is tapped */
   if (phone.addEventListener) phone.addEventListener('change', function () { if (!phone.matches) clearSel(); });
+})();
+</script>
+
+<!-- 21 Dec 2026: pop-up player for the senior highlights film (same as the homepage) -->
+<div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="vmodal-box">
+    <button class="vmodal-close" id="vmodalClose" type="button" aria-label="Close video">&times;</button>
+    <div class="vmodal-frame">
+      <div id="vmodalPlayer"></div>
+      <div class="vmodal-fallback" id="vmodalFallback" hidden><a id="vmodalYtLink" href="#" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var modal = document.getElementById('vmodal'), player = document.getElementById('vmodalPlayer'), fb = document.getElementById('vmodalFallback'), yt = document.getElementById('vmodalYtLink'), tile = document.getElementById('m5fsn');
+  if (!modal || !tile) return;
+  function open(vid) {
+    player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="The Modern 5 highlights film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    yt.href = 'https://www.youtube.com/watch?v=' + vid; fb.hidden = false;
+    modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); document.body.classList.add('modal-open');
+  }
+  function close() { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); document.body.classList.remove('modal-open'); setTimeout(function () { player.innerHTML = ''; fb.hidden = true; }, 240); }
+  tile.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; e.preventDefault(); open('7ugqMs8TUfw'); });
+  document.getElementById('vmodalClose').addEventListener('click', close);
+  modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted && modal.classList.contains('open')) close(); });
 })();
 </script>
 </body>
