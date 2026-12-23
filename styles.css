@@ -818,3 +818,9 @@ a:hover { color: var(--blue-deep); }
 .q-card > *, .case-quote > * { position: relative; z-index: 1; }
 .case-quote:not(.placeholder) .qkind, .q-card.wc .q-badge { background: color-mix(in srgb, var(--qs, #5aa9ff) 15%, #fff) !important; color: var(--qd, #005EB8) !important; }
 .q-card.wc .q-badge { align-self: flex-start !important; }
+
+/* 23 Dec 2026: References - the InScoutNetwork card sits as a short side-by-side card, level with Andy Frost's; an odd last quote spans the full width so neither side is left short */
+.ins-card { display: grid; grid-template-columns: 46% 1fr; align-items: center; }
+.ins-card > img { width: 100%; height: 100%; object-fit: cover; object-position: left center; }
+.q-list > .q-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 600px) { .ins-card { grid-template-columns: 1fr; } }
